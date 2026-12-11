@@ -114,8 +114,11 @@ intent_grid(
         (
             "03 / ENERGY",
             "How does the energy side work?",
-            "Explore ERS — the Energy Recovery System — and see what public telemetry can and cannot tell us about harvesting and deployment.",
-            [("Explore ERS", "/ERS_Explorer", "primary")],
+            "Explore ERS — the Energy Recovery System — and estimate lap braking energy recovery with physics and ML models.",
+            [
+                ("Explore ERS", "/ERS_Explorer", "primary"),
+                ("Energy ML", "/Energy_Estimation", "secondary"),
+            ],
         ),
         (
             "04 / EXPLAIN",

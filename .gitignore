@@ -20,3 +20,10 @@ store_backup*/
 store_output.txt
 corner_diagnostic.json
 *.tmp
+
+# Local FastF1 raw energy downloads & logs (user-collected)
+data/energy/raw/
+data/energy/logs/
+data/energy/edge_capture_profile*/
+data/energy/presentation_assets/
+.matplotlib-cache/

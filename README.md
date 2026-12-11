@@ -296,8 +296,8 @@ A few design rules are intentionally strict:
 ## Local setup
 
 ```bash
-git clone https://github.com/sreganesh20/F1-Analytics-and-ERS-Sim.git
-cd F1-Analytics-and-ERS-Sim
+git clone https://github.com/chinmay8088/LatentLap.git
+cd LatentLap
 
 python -m venv .venv
 ```
@@ -460,3 +460,42 @@ Future work is evaluated separately from the release branch; speculative modelli
 ## Disclaimer
 
 LatentLap is an independent analytics project and is not affiliated with Formula 1, the FIA, any Formula 1 team, FastF1 or Groq. Formula 1 team and event names are used only to describe publicly available motorsport data and analysis.
+
+---
+
+## Energy ML Upgrade (Random Forest & XGBoost)
+
+LatentLap includes an additive **Lap Energy Efficiency Estimation** module (`energy/`, `pages/7_Energy_Estimation.py`) built alongside the original 2026 analytics and ERS Explorer without altering existing pages or models.
+
+### What it adds
+
+- **Controlled Historical FastF1 Collection (`energy/data_collector.py`):** Discovers telemetry-compatible seasons (`2018`–present), events, and sessions; supports incremental downloads with duplicate prevention (`data/energy/raw/manifest.json`), weather extraction, and raw/processed Parquet separation (`data/energy/raw/` vs `data/energy/processed/`). Never auto-downloads all seasons on launch.
+- **Physics Energy Calculator (`energy/energy_calculator.py`):** Computes sample-level kinematics, discrete braking events, kinetic energy loss ($\Delta\text{KE} = \frac{1}{2}m(v_{\text{before}}^2 - v_{\text{after}}^2)$), MGU-K harvest power caps, and the physics-derived target proxy `estimated_recoverable_energy_kj` under configurable mass and recovery-efficiency assumptions.
+- **Non-Leaky Feature Engineering (`energy/feature_engineering.py`, `energy/preprocessing.py`):** Extracts lap-level speed, throttle, brake, acceleration/deceleration, gear/RPM, track-segment, and weather features while excluding direct $\Delta\text{KE}$ target terms.
+- **Random Forest & XGBoost Pipeline (`energy/train.py`, `energy/predict.py`, `energy/evaluate.py`):** Trains `RandomForestRegressor` and `XGBRegressor` with grouped event/season validation (`GroupShuffleSplit` / `GroupKFold`), evaluates MAE, MSE, RMSE, and R² against a simplified macro physics baseline, and persists artifacts under `models/energy/`.
+- **Energy Estimation Dashboard (`pages/7_Energy_Estimation.py`):** Interactive Plotly telemetry traces, track-segment energy breakdowns, lap/driver comparisons, ML evaluation & feature importance charts, single-lap estimator, and a controlled data-collection & training studio.
+
+### Commands
+
+```powershell
+# Discover compatible seasons and events (no download)
+python scripts/collect_f1_data.py --discover-only --seasons 2024 2025
+
+# Collect FastF1 telemetry incrementally
+python scripts/collect_f1_data.py --seasons 2024 2025 --sessions Q R --max-laps 1
+
+# Train Random Forest & XGBoost models (add --include-extracts to include 2026 extracts)
+python scripts/train_energy_models.py --rebuild-features
+
+# Evaluate saved models
+python scripts/evaluate_energy_models.py
+
+# Run Energy ML test suite
+pytest tests/ -v
+```
+
+### Additional documentation & known limitations
+
+- See [ENERGY_METHODOLOGY.md](docs/ENERGY_METHODOLOGY.md) and [ENERGY_MODEL_REPORT.md](docs/ENERGY_MODEL_REPORT.md).
+- **Important scientific limitation:** FastF1 public telemetry does not expose true battery state-of-charge, exact MGU-K electrical deployment, or measured recovered energy. `estimated_recoverable_energy_kj` is a transparent physics-derived proxy, and the ML models learn to predict that physics proxy — not private F1 team battery strategies.
+
