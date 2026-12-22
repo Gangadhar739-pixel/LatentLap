@@ -860,7 +860,7 @@ st.markdown(
         <strong>Want the engineering explanation?</strong>
         <span>Ask about a driver, team, strategy context, pace comparison or how LatentLap built the metric.</span>
     </div>
-    <a class="ll-cta ll-cta-primary" href="/Ask_the_Engineer" target="_self">Ask the Engineer</a>
+    <a class="ll-cta ll-cta-primary" href="/Ask_the_Engineer" target="_blank" rel="noopener noreferrer">Ask the Engineer</a>
 </div>
     """,
     unsafe_allow_html=True,

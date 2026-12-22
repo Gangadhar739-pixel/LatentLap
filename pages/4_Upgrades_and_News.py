@@ -447,7 +447,7 @@ with team_tab:
         <strong>Ask what an upgrade actually changed</strong>
         <span>Ask the Engineer can explain the declared package, the timing and the performance context without inventing a lap-time gain.</span>
     </div>
-    <a class="ll-cta ll-cta-primary" href="/Ask_the_Engineer" target="_self">Ask the Engineer</a>
+    <a class="ll-cta ll-cta-primary" href="/Ask_the_Engineer" target="_blank" rel="noopener noreferrer">Ask the Engineer</a>
 </div>
         """,
         unsafe_allow_html=True,

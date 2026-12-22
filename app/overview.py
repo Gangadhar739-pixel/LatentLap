@@ -69,9 +69,9 @@ st.markdown(
         <span class="ll-pill">Predicted</span>
     </div>
     <div class="ll-hero-actions">
-        <a class="ll-cta ll-cta-primary" href="/Lap_Efficiency" target="_self">Compare lap efficiency</a>
-        <a class="ll-cta ll-cta-secondary" href="/Race_Analysis" target="_self">Explore the latest race</a>
-        <a class="ll-cta ll-cta-secondary" href="/Ask_the_Engineer" target="_self">Ask the Engineer</a>
+        <a class="ll-cta ll-cta-primary" href="/Lap_Efficiency" target="_blank" rel="noopener noreferrer">Compare lap efficiency</a>
+        <a class="ll-cta ll-cta-secondary" href="/Race_Analysis" target="_blank" rel="noopener noreferrer">Explore the latest race</a>
+        <a class="ll-cta ll-cta-secondary" href="/Ask_the_Engineer" target="_blank" rel="noopener noreferrer">Ask the Engineer</a>
     </div>
 </div>
     """,
@@ -160,7 +160,7 @@ st.markdown(
             </p>
         </div>
         <div class="ll-card-footer">
-            <a class="ll-cta ll-cta-primary" href="/ERS_Explorer" target="_self">Open ERS Explorer</a>
+            <a class="ll-cta ll-cta-primary" href="/ERS_Explorer" target="_blank" rel="noopener noreferrer">Open ERS Explorer</a>
         </div>
     </div>
     <div class="ll-spotlight ll-spotlight-flex">
@@ -183,7 +183,7 @@ st.markdown(
             </div>
         </div>
         <div class="ll-card-footer">
-            <a class="ll-cta ll-cta-secondary" href="/Ask_the_Engineer" target="_self">Ask about the method</a>
+            <a class="ll-cta ll-cta-secondary" href="/Ask_the_Engineer" target="_blank" rel="noopener noreferrer">Ask about the method</a>
         </div>
     </div>
 </div>
@@ -253,7 +253,7 @@ state_html = f"""
         </div>
     </div>
     <div class="ll-card-footer">
-        <a class="ll-cta ll-cta-primary" href="/Teams_and_Drivers" target="_self">Explore season performance</a>
+        <a class="ll-cta ll-cta-primary" href="/Teams_and_Drivers" target="_blank" rel="noopener noreferrer">Explore season performance</a>
     </div>
 </div>
 """
@@ -287,7 +287,7 @@ if latest_prediction and latest_prediction_circuit:
         + '<div class="ll-disclaimer">Pace forecast only. Incidents, safety cars, reliability and strategy calls are not predicted here.</div>'
         + '</div>'
         + '<div class="ll-card-footer">'
-        + '<a class="ll-cta ll-cta-primary" href="/Predictions" target="_self">Open full prediction</a>'
+        + '<a class="ll-cta ll-cta-primary" href="/Predictions" target="_blank" rel="noopener noreferrer">Open full prediction</a>'
         + '</div>'
         + '</div>'
     )

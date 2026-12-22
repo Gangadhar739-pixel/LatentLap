@@ -43,7 +43,7 @@ def _cta_html(label: str, href: str, style: str = "primary") -> str:
     css_class = "ll-cta-primary" if style == "primary" else "ll-cta-secondary"
     return (
         f'<a class="ll-cta {css_class}" href="{html.escape(href, quote=True)}" '
-        f'target="_self">{html.escape(label)}</a>'
+        f'target="_blank" rel="noopener noreferrer">{html.escape(label)}</a>'
     )
 
 

@@ -272,7 +272,7 @@ with teammates_tab:
         <strong>Ask about a teammate battle</strong>
         <span>Ask the Engineer can explain the evidence behind a current or earlier pairing without collapsing different lineup eras together.</span>
     </div>
-    <a class="ll-cta ll-cta-primary" href="/Ask_the_Engineer" target="_self">Ask the Engineer</a>
+    <a class="ll-cta ll-cta-primary" href="/Ask_the_Engineer" target="_blank" rel="noopener noreferrer">Ask the Engineer</a>
 </div>
         """,
         unsafe_allow_html=True,
@@ -511,7 +511,7 @@ with pu_tab:
         <strong>Ask about the PU or ERS evidence</strong>
         <span>Ask the Engineer can explain what these signals mean, what is inferred and what LatentLap cannot observe directly.</span>
     </div>
-    <a class="ll-cta ll-cta-primary" href="/Ask_the_Engineer" target="_self">Ask the Engineer</a>
+    <a class="ll-cta ll-cta-primary" href="/Ask_the_Engineer" target="_blank" rel="noopener noreferrer">Ask the Engineer</a>
 </div>
         """,
         unsafe_allow_html=True,

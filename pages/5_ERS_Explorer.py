@@ -323,7 +323,7 @@ compared with the public telemetry-derived behaviour proxies elsewhere in Latent
         <strong>Want the implementation explained?</strong>
         <span>Ask the Engineer can walk through telemetry segmentation, ERS inference, the Bellman state/action model and its assumptions.</span>
     </div>
-    <a class="ll-cta ll-cta-primary" href="/Ask_the_Engineer" target="_self">Ask about the method</a>
+    <a class="ll-cta ll-cta-primary" href="/Ask_the_Engineer" target="_blank" rel="noopener noreferrer">Ask about the method</a>
 </div>
         """,
         unsafe_allow_html=True,
