@@ -13,16 +13,16 @@ from app.data_loader import (PU_COLOURS, TEAM_COLOURS, PU_ORDER,
 
 # ── Dark layout base (NO xaxis/yaxis here — pass per chart to avoid duplicate kwarg crash)
 DARK = dict(
-    paper_bgcolor="#0F0F0F",
-    plot_bgcolor="#1A1A1A",
-    font=dict(color="#E0E0E0", family="monospace", size=11),
-    legend=dict(bgcolor="#1A1A1A", bordercolor="#2A2A2A", borderwidth=1),
+    paper_bgcolor="#22324A",
+    plot_bgcolor="#25364E",
+    font=dict(color="#E3EDFA", family="Arial, sans-serif", size=12),
+    legend=dict(bgcolor="#25364E", bordercolor="#405571", borderwidth=1),
     margin=dict(l=60, r=60, t=70, b=60),
 )
 
 def _ax():
     """Shared dark axis style."""
-    return dict(gridcolor="#2A2A2A", zerolinecolor="#444", linecolor="#333")
+    return dict(gridcolor="#405571", zerolinecolor="#444", linecolor="#333")
 
 def _hex_rgba(hex_col, alpha=0.08):
     """Convert #RRGGBB to rgba(r,g,b,alpha) — Plotly doesn't support 8-digit hex."""
@@ -190,14 +190,14 @@ def fingerprint_radar_chart(fps):
             customdata=[[f"{r_raw[0]:.3f}%", f"{r_raw[1]:.3f}", f"{r_raw[2]:+.1f}kph", f"{r_raw[3]:+.1f}kph"] + [""]] * len(vals),
         ))
     fig.update_layout(
-        paper_bgcolor="#0F0F0F",
-        font=dict(color="#E0E0E0", family="monospace", size=11),
+        paper_bgcolor="#22324A",
+        font=dict(color="#E3EDFA", family="Arial, sans-serif", size=12),
         polar=dict(
-            bgcolor="#1A1A1A",
-            radialaxis=dict(visible=True, range=[0, 1], gridcolor="#2A2A2A", showticklabels=False),
-            angularaxis=dict(gridcolor="#2A2A2A", tickfont=dict(color="#E0E0E0", size=11)),
+            bgcolor="#25364E",
+            radialaxis=dict(visible=True, range=[0, 1], gridcolor="#405571", showticklabels=False),
+            angularaxis=dict(gridcolor="#405571", tickfont=dict(color="#E0E0E0", size=11)),
         ),
-        legend=dict(bgcolor="#1A1A1A", bordercolor="#2A2A2A"),
+        legend=dict(bgcolor="#25364E", bordercolor="#405571"),
         title=dict(text="ERS PU Fingerprint — Factory Teams Only", font=dict(size=14)),
         height=480,
     )
@@ -530,7 +530,7 @@ def strategy_chart(optimal):
         yaxis={**_ax(), "title": "Energy (MJ)",
                "zeroline": True, "zerolinecolor": "#555"},
         yaxis2=dict(title="Battery SoC (MJ)", overlaying="y", side="right",
-                    range=[-0.1, 4.3], gridcolor="#2A2A2A", color="#FFD700"),
+                    range=[-0.1, 4.3], gridcolor="#405571", color="#FFD700"),
         barmode="overlay", height=400,
     )
     return fig
@@ -607,13 +607,13 @@ def upgrade_timeline_chart(events, all_teams=None):
         ))
 
     fig.update_layout(
-        paper_bgcolor="#0F0F0F", plot_bgcolor="#1A1A1A",
+        paper_bgcolor="#22324A", plot_bgcolor="#25364E",
         font=dict(color="#E0E0E0", family="monospace"),
         title=dict(text="2026 — Team Upgrade Timeline (All 11 Teams)", font=dict(size=14)),
-        xaxis=dict(title="Race Round", gridcolor="#2A2A2A", dtick=1, range=[0.5, 24]),
+        xaxis=dict(title="Race Round", gridcolor="#405571", dtick=1, range=[0.5, 24]),
         yaxis=dict(tickmode="array", tickvals=list(team_y.values()),
-                   ticktext=list(team_y.keys()), gridcolor="#2A2A2A"),
-        legend=dict(bgcolor="#1A1A1A", bordercolor="#2A2A2A"),
+                   ticktext=list(team_y.keys()), gridcolor="#405571"),
+        legend=dict(bgcolor="#25364E", bordercolor="#405571"),
         height=max(450, len(all_teams) * 55 + 100),
         margin=dict(l=130, r=40, t=70, b=60),
         hovermode="closest",

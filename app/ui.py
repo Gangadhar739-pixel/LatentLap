@@ -13,15 +13,15 @@ from typing import Iterable, Sequence
 import streamlit as st
 
 
-ACCENT = "#e10600"
-ACCENT_SOFT = "#ff6b61"
+ACCENT = "#d92633"
+ACCENT_SOFT = "#ff948a"
 BLUE = "#65baff"
 GREEN = "#74d6a4"
 TEXT = "#f4f7fb"
-MUTED = "#c88f94"
-PANEL = "#0f151d"
-PANEL_ALT = "#121a24"
-BORDER = "#273140"
+MUTED = "#c7d5e8"
+PANEL = "#25364e"
+PANEL_ALT = "#2c405b"
+BORDER = "#445975"
 
 
 def inject_global_css() -> None:
@@ -30,16 +30,16 @@ def inject_global_css() -> None:
         """
 <style>
 :root {
-    --ll-bg: #080b10;
-    --ll-panel: #0f151d;
-    --ll-panel-2: #121a24;
-    --ll-border: #273140;
-    --ll-border-soft: #1b2430;
+    --ll-bg: #192538;
+    --ll-panel: #25364e;
+    --ll-panel-2: #2c405b;
+    --ll-border: #445975;
+    --ll-border-soft: #374a64;
     --ll-text: #f4f7fb;
-    --ll-muted: #c88f94;
-    --ll-accent: #e10600;
-    --ll-accent-hover: #ff1a12;
-    --ll-accent-soft: #ff6b61;
+    --ll-muted: #c7d5e8;
+    --ll-accent: #d92633;
+    --ll-accent-hover: #e72d3d;
+    --ll-accent-soft: #ff948a;
     --ll-blue: #65baff;
     --ll-green: #74d6a4;
 }
@@ -51,19 +51,19 @@ html, body, [class*="css"] {
 .stApp {
     background:
         radial-gradient(circle at 88% 2%, rgba(101, 186, 255, 0.07), transparent 28rem),
-        radial-gradient(circle at 7% 12%, rgba(225, 6, 0, 0.08), transparent 24rem),
+        radial-gradient(circle at 7% 12%, rgba(121, 149, 217, 0.12), transparent 28rem),
         var(--ll-bg);
     color: var(--ll-text);
 }
 
 .block-container {
     max-width: 1420px;
-    padding-top: 2.15rem;
+    padding-top: 3.85rem;
     padding-bottom: 4rem;
 }
 
 [data-testid="stSidebar"] {
-    background: #090d12;
+    background: #202f45;
     border-right: 1px solid var(--ll-border-soft);
 }
 
@@ -73,6 +73,50 @@ html, body, [class*="css"] {
 
 [data-testid="stSidebarNav"] a:hover {
     background: rgba(255, 255, 255, 0.045);
+}
+
+[data-testid="stSidebarNav"] a[aria-current="page"] {
+    background: #334b6c;
+    box-shadow: inset 3px 0 #ff7068;
+}
+
+[data-testid="stMetric"] {
+    background: linear-gradient(130deg, var(--ll-panel-2), var(--ll-panel));
+    border: 1px solid var(--ll-border);
+    border-radius: 12px;
+    padding: 0.8rem clamp(0.55rem, 1vw, 1rem);
+    font-variant-numeric: tabular-nums;
+}
+
+[data-testid="stMetricLabel"] p {
+    color: #d3e1f4;
+    font-weight: 550;
+}
+
+[data-testid="stMetricValue"] {
+    font-size: clamp(1.2rem, 2.1vw, 1.95rem);
+    font-weight: 650;
+    line-height: 1.35;
+}
+
+[data-testid="stTabs"] [role="tab"][aria-selected="true"] p {
+    color: #ffaba3;
+    font-weight: 700;
+}
+
+.ll-page-head .eyebrow::before, .ll-wordmark::before {
+    content: "";
+    display: inline-block;
+    height: 0.9em;
+    width: 1.3em;
+    margin-right: 0.65em;
+    transform: skew(-25deg);
+    background: linear-gradient(90deg, #ff655f 40%, transparent 40% 55%, #ff9f93 55% 80%, transparent 80%);
+}
+
+.ll-page-head h1, .ll-section-head h2, .ll-hero h1 {
+    padding-block: 0.3rem;
+    text-wrap: balance;
 }
 
 h1, h2, h3, h4 {
@@ -142,8 +186,8 @@ hr {
 
 .ll-cta-secondary {
     color: #fff !important;
-    background: rgba(225, 6, 0, 0.055);
-    border: 1px solid rgba(255, 74, 69, 0.6);
+    background: rgba(110, 164, 232, 0.10);
+    border: 1px solid #6783a8;
 }
 
 .ll-cta-secondary:hover {
@@ -160,7 +204,7 @@ hr {
     background:
         linear-gradient(120deg, rgba(225, 6, 0, 0.07), transparent 43%),
         linear-gradient(160deg, rgba(101, 186, 255, 0.045), transparent 55%),
-        rgba(15, 21, 29, 0.86);
+        rgba(37, 54, 78, 0.86);
     box-shadow: 0 26px 80px rgba(0, 0, 0, 0.23);
     position: relative;
     overflow: hidden;
@@ -188,7 +232,7 @@ hr {
 }
 
 .ll-wordmark span {
-    color: var(--ll-accent);
+    color: var(--ll-accent-soft);
 }
 
 .ll-hero h1 {
@@ -202,7 +246,7 @@ hr {
 
 .ll-hero-copy {
     max-width: 880px;
-    color: #d8b0b3;
+    color: #deebfa;
     font-size: clamp(1rem, 1.4vw, 1.16rem);
     margin-bottom: 0.9rem;
 }
@@ -222,10 +266,10 @@ hr {
 
 .ll-pill {
     border: 1px solid var(--ll-border);
-    background: rgba(8, 11, 16, 0.52);
+    background: rgba(22, 34, 52, 0.52);
     border-radius: 999px;
     padding: 0.37rem 0.7rem;
-    color: #d0a0a4;
+    color: #cbdcf2;
     font-size: 0.74rem;
     font-weight: 650;
     letter-spacing: 0.035em;
@@ -243,7 +287,7 @@ hr {
 }
 
 .ll-section-head {
-    margin-top: 3.3rem;
+    margin-top: 2rem;
     margin-bottom: 1.25rem;
 }
 
@@ -279,7 +323,7 @@ hr {
 .ll-intent-card {
     min-height: 318px;
     border: 1px solid var(--ll-border);
-    background: linear-gradient(180deg, rgba(18, 26, 36, 0.97), rgba(13, 19, 27, 0.97));
+    background: linear-gradient(180deg, var(--ll-panel-2), var(--ll-panel));
     border-radius: 14px;
     padding: 1.4rem 1.35rem 1.25rem;
     transition: transform 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
@@ -289,12 +333,12 @@ hr {
 
 .ll-intent-card:hover {
     transform: translateY(-2px);
-    border-color: #3a4658;
+    border-color: #7797bd;
     box-shadow: 0 16px 34px rgba(0, 0, 0, 0.16);
 }
 
 .ll-intent-no {
-    color: var(--ll-accent);
+    color: var(--ll-accent-soft);
     font-size: 0.72rem;
     font-weight: 850;
     letter-spacing: 0.12em;
@@ -353,7 +397,7 @@ hr {
 }
 
 .ll-spotlight p {
-    color: #d0a0a4;
+    color: #cbdcf2;
     margin-bottom: 0.9rem;
 }
 
@@ -367,7 +411,7 @@ hr {
     border: 1px solid var(--ll-border-soft);
     border-radius: 12px;
     padding: 1rem;
-    background: rgba(8, 11, 16, 0.42);
+    background: rgba(22, 34, 52, 0.42);
 }
 
 .ll-signal strong {
@@ -403,7 +447,7 @@ hr {
 }
 
 .ll-method-step.active {
-    border-top-color: var(--ll-accent);
+    border-top-color: var(--ll-accent-soft);
 }
 
 .ll-method-step .num {
@@ -429,7 +473,7 @@ hr {
 .ll-state-card, .ll-pred-card {
     border: 1px solid var(--ll-border);
     border-radius: 14px;
-    background: rgba(15, 21, 29, 0.82);
+    background: rgba(37, 54, 78, 0.82);
     padding: 1.4rem 1.45rem;
     min-height: 330px;
     display: flex;
@@ -506,7 +550,7 @@ hr {
     border-top: 1px solid var(--ll-border-soft);
     margin-top: 3.4rem;
     padding-top: 1.15rem;
-    color: #687484;
+    color: #aabdd6;
     font-size: 0.75rem;
 }
 
@@ -527,9 +571,11 @@ hr {
 
 /* ── Page-level shells used by migrated analytical pages ───── */
 .ll-page-head {
-    border-bottom: 1px solid var(--ll-border-soft);
-    padding: 0.3rem 0 1.35rem 0;
-    margin-bottom: 1.35rem;
+    border: 1px solid var(--ll-border);
+    border-radius: 15px;
+    background: linear-gradient(108deg, #2a405e, #22344e 68%, #2c4364);
+    padding: clamp(1rem, 2.3vw, 1.65rem);
+    margin-bottom: 0.55rem;
 }
 
 .ll-page-head .eyebrow {
@@ -563,7 +609,7 @@ hr {
 
 .ll-meta-card {
     border: 1px solid var(--ll-border);
-    background: rgba(15, 21, 29, 0.78);
+    background: rgba(37, 54, 78, 0.78);
     border-radius: 12px;
     padding: 0.95rem 1rem;
     min-height: 96px;
@@ -587,7 +633,7 @@ hr {
 .ll-takeaway {
     border: 1px solid rgba(225, 6, 0, 0.38);
     border-left: 3px solid var(--ll-accent);
-    background: linear-gradient(90deg, rgba(225, 6, 0, 0.08), rgba(15, 21, 29, 0.64));
+    background: linear-gradient(90deg, rgba(225, 6, 0, 0.08), rgba(37, 54, 78, 0.64));
     border-radius: 12px;
     padding: 1rem 1.15rem;
     margin: 0.8rem 0 1.25rem 0;
@@ -611,7 +657,7 @@ hr {
 .ll-panel {
     border: 1px solid var(--ll-border);
     border-radius: 14px;
-    background: rgba(15, 21, 29, 0.68);
+    background: rgba(37, 54, 78, 0.68);
     padding: 1.15rem 1.25rem;
     margin-bottom: 1rem;
 }
@@ -727,7 +773,7 @@ hr {
     border-radius: 15px;
     background:
         linear-gradient(110deg, rgba(225, 6, 0, 0.055), transparent 46%),
-        rgba(15, 21, 29, 0.88);
+        rgba(37, 54, 78, 0.88);
     padding: 1.35rem 1.45rem;
     margin: 0.8rem 0 1rem 0;
 }
@@ -749,13 +795,13 @@ hr {
 }
 
 .ll-driver-hero .team {
-    color: #d2a4a7;
+    color: #c7d5e8;
     font-size: 1.02rem;
     margin-top: 0.32rem;
 }
 
 .ll-driver-hero .story {
-    color: #d9b2b5;
+    color: #dce7f7;
     font-size: 1rem;
     line-height: 1.62;
     margin-top: 0.9rem;
@@ -773,7 +819,7 @@ hr {
 .ll-driver-metric,
 .ll-highlight-card {
     border: 1px solid var(--ll-border);
-    background: rgba(15, 21, 29, 0.78);
+    background: rgba(37, 54, 78, 0.78);
     border-radius: 12px;
     padding: 1rem 1.05rem;
     min-height: 112px;
@@ -834,7 +880,7 @@ hr {
 .ll-team-context {
     border: 1px solid var(--ll-border);
     border-radius: 14px;
-    background: rgba(15, 21, 29, 0.72);
+    background: rgba(37, 54, 78, 0.72);
     padding: 1.2rem 1.25rem;
     margin: 0.8rem 0 1rem 0;
 }
@@ -910,7 +956,7 @@ div[data-testid="stPageLink"] a:hover {
         grid-template-columns: 1fr;
     }
     .block-container {
-        padding-top: 1.2rem;
+        padding-top: 3.8rem;
     }
     .ll-method-grid,
     .ll-signal-grid,

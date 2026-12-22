@@ -314,7 +314,7 @@ with drivers_tab:
     border-radius:14px;
     padding:18px 20px;
     margin:10px 0 18px;
-    background:rgba(15,21,29,0.78);
+    background:var(--ll-panel);
 ">
     <div style="font-size:0.78rem;letter-spacing:0.12em;text-transform:uppercase;color:{team_colour};font-weight:800;">
         #{info.get('number', '')} · {driver}

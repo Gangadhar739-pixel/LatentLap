@@ -180,7 +180,7 @@ def _timeline_figure(events: list[dict]):
         margin=dict(l=10, r=25, t=10, b=45),
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
-        font=dict(color="#d9b2b5", size=14),
+        font=dict(color="#dce7f7", size=14),
         xaxis=dict(
             title="Round",
             dtick=1,
