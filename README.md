@@ -515,3 +515,13 @@ pytest tests/ -v
 - See [ENERGY_METHODOLOGY.md](docs/ENERGY_METHODOLOGY.md) and [ENERGY_MODEL_REPORT.md](docs/ENERGY_MODEL_REPORT.md).
 - **Important scientific limitation:** FastF1 public telemetry does not expose true battery state-of-charge, exact MGU-K electrical deployment, or measured recovered energy. `estimated_recoverable_energy_kj` is a transparent physics-derived proxy, and the ML models learn to predict that physics proxy — not private F1 team battery strategies.
 
+
+## UI design system
+
+Use Python 3.12 and Streamlit 1.49 or newer. Run `python -m streamlit run Home.py` from the repo root. The entry point groups the nine routes and keeps the existing URLs. The overview is in `app/overview.py`. Each analysis page retains its own filters.
+
+- **Theme.** `.streamlit/config.toml` sets the light canvas (#F4F6FA), white surfaces, graphite sidebar (#1B2333), navy text (#1B2A41) and red accent (#D4202A).
+- **Components.** `app/ui.py` loads `app/theme.css`. Use the shared header and section helpers and native Streamlit metrics. The main column is capped at 1280 px. The comparison cards and selectors reflow into pairs on narrow screens.
+- **Typography.** Titillium Web for headings, Inter for labels and IBM Plex Mono for numeric cards. Local system fonts take over when Google Fonts is unavailable.
+- **Charts.** `app/plotly_theme.py` supplies the white surface, grid, series palette, hover labels and chart renderer. Preserve units and signed values when styling charts. The comparison uses position around zero as well as colour.
+- **Checks.** Run `python -m pytest -q` and compare the overview and lap comparison at 1366 px and 390 px. For Monza 2024 car 16, laps 49 to 50, expect −0.006 s and +0.111 MJ. Missing standings show a dash.

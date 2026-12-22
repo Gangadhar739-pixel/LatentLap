@@ -53,7 +53,7 @@
 [data-testid="stMetricDelta"],.ll-sector-line .time,.ll-stat .value,.ll-pred-gap {font-family:var(--ll-mono);font-variant-numeric:tabular-nums}
 [data-testid="stPlotlyChart"] {overflow:hidden}
 .ll-page-head {padding:0 0 1rem;border-bottom:1px solid var(--ll-border)}
-.ll-section-head {margin:1.25rem 0 .25rem}
+.ll-section-head {margin:1.25rem 0 1rem}
 .eyebrow,.ll-kicker,.ll-intent-no,.ll-takeaway .label,.ll-method-step .num {
   color:var(--ll-accent);letter-spacing:.1em;font-size:.75rem;text-transform:uppercase;font-weight:700;
 }
@@ -65,7 +65,7 @@
 .ll-intent-card p,.ll-team-context p,.ll-signal span,.ll-method-step span,.ll-driver-hero .story {
   margin:.25rem 0 0;line-height:1.55;color:var(--ll-muted);max-width:90ch;
 }
-.ll-hero {padding:clamp(1.2rem,3.5vw,3rem);border-top:3px solid var(--ll-accent)}
+.ll-hero {margin-bottom:1rem;padding:clamp(1.2rem,3.5vw,3rem);border-top:3px solid var(--ll-accent)}
 [data-testid="stMain"] .ll-hero h1 {font-size:clamp(2rem,3.5vw,3.1rem);margin:.4rem 0;text-wrap:balance}
 .ll-hero-copy {font-size:1.04rem;color:var(--ll-text);max-width:76ch}
 .ll-hero-note {font-size:.9rem;margin-top:.6rem}
