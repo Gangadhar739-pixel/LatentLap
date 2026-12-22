@@ -113,11 +113,12 @@ intent_grid(
         ),
         (
             "03 / ENERGY",
-            "How does the energy side work?",
-            "Explore ERS — the Energy Recovery System — and estimate lap braking energy recovery with physics and ML models.",
+            "Which lap uses less energy?",
+            "Compare Monza laps at similar pace, explain ML predictions or explore braking recovery.",
             [
-                ("Explore ERS", "/ERS_Explorer", "primary"),
-                ("Energy ML", "/Energy_Estimation", "secondary"),
+                ("Lap efficiency", "/Lap_Efficiency", "primary"),
+                ("Explore ERS", "/ERS_Explorer", "secondary"),
+                ("Recovery ML", "/Energy_Estimation", "secondary"),
             ],
         ),
         (

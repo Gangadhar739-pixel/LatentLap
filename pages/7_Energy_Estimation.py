@@ -49,6 +49,7 @@ st.set_page_config(
     layout="wide",
 )
 inject_global_css()
+st.markdown("[Compare mechanical work and lap time →](/Lap_Efficiency)")
 
 page_header(
     "Physics & Machine Learning",

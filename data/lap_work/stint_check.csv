@@ -1,0 +1,5 @@
+model,train_laps,validation_laps,stint_mae_mj
+Training mean,13,27,0.420965037878829
+Ridge,13,27,0.87978041182255
+Random Forest,13,27,0.6366472724524004
+Gradient Boosting,13,27,0.7111846556285173

@@ -1,5 +1,21 @@
 # LatentLap
 
+## VVCE mini-project · Lap efficiency
+
+Open **Lap Efficiency** in the Streamlit sidebar to compare 198 Monza laps for cars 16 and 4 across 2024 and 2025. Start with laps 49 and 50 of car 16 in 2024. The first chicane and the full lap show opposite changes in mechanical work.
+
+This page estimates positive mechanical demand using public telemetry and assumed vehicle parameters. Actual fuel and battery use are unknown. The separate Energy Estimation page studies recoverable braking energy.
+
+```bash
+python -m pip install -r requirements.txt
+python -m streamlit run Home.py
+```
+
+[Study design, reproducible pipeline, validation and limitations](docs/LAP_EFFICIENCY.md) · [Configuration](config.yaml) · [Model results](data/lap_work/metrics.csv)
+
+---
+
+
 **Formula 1 Inference & Intelligence**  
 *What the timing screen doesn’t tell you.*
 
