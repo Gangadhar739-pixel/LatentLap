@@ -1,10 +1,19 @@
 [theme]
-base = "dark"
-primaryColor = "#FF7068"
-backgroundColor = "#192538"
-secondaryBackgroundColor = "#2C405B"
-textColor = "#F4F7FB"
-font = "sans serif"
+base = "light"
+primaryColor = "#D4202A"
+backgroundColor = "#F4F6FA"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#1B2A41"
+borderColor = "#DCE3EE"
+showWidgetBorder = true
+chartCategoricalColors = ["#1F3A5F", "#D4202A", "#147B72", "#B36B00", "#63789A", "#6C4AB6"]
+
+[theme.sidebar]
+backgroundColor = "#1B2333"
+secondaryBackgroundColor = "#29374E"
+textColor = "#E6EAF2"
+primaryColor = "#FF7878"
+borderColor = "#40516A"
 
 [browser]
 gatherUsageStats = false
