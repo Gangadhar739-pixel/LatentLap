@@ -19,12 +19,12 @@ from app.data_loader import (
     current_round,
     get_upgrade_timeline,
 )
+from app.plotly_theme import chart as render_chart
 from app.ui import inject_global_css, page_header, section_header
 
 
 st.set_page_config(
     page_title="Upgrades & Development — LatentLap",
-    page_icon="🛠️",
     layout="wide",
 )
 inject_global_css()
@@ -152,7 +152,7 @@ def _timeline_figure(events: list[dict]):
                     color=colour,
                     symbol=symbol,
                     line=dict(
-                        color="#d7dde6",
+                        color="#536277",
                         width=0.7,
                     ),
                     opacity=0.95 if not event.get("incoming") else 0.5,
@@ -180,18 +180,18 @@ def _timeline_figure(events: list[dict]):
         margin=dict(l=10, r=25, t=10, b=45),
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
-        font=dict(color="#dce7f7", size=14),
+        font=dict(color="#1B2A41", size=14),
         xaxis=dict(
             title="Round",
             dtick=1,
-            gridcolor="rgba(255,255,255,0.06)",
+            gridcolor="#E8ECF3",
             zeroline=False,
         ),
         yaxis=dict(
             title=None,
             categoryorder="array",
             categoryarray=list(reversed(teams)),
-            gridcolor="rgba(255,255,255,0.035)",
+            gridcolor="#E8ECF3",
         ),
     )
     return fig
@@ -306,7 +306,7 @@ with timeline_tab:
 
     fig = _timeline_figure(timeline_events)
     if fig is not None:
-        st.plotly_chart(
+        render_chart(
             fig,
             use_container_width=True,
             config={"displayModeBar": False},

@@ -14,7 +14,6 @@ if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
 from app.data_loader import (
-    PU_COLOURS,
     TEAM_COLOURS,
     current_round,
     driver_info,
@@ -44,12 +43,12 @@ from app.season_charts import (
     teammate_gap_chart,
     teammate_hierarchy_chart,
 )
+from app.plotly_theme import chart as render_chart
 from app.ui import inject_global_css, page_header, section_header
 
 
 st.set_page_config(
     page_title="Teams & Drivers — LatentLap",
-    page_icon="🏎️",
     layout="wide",
 )
 inject_global_css()
@@ -88,7 +87,7 @@ with teams_tab:
         "Straight-line vs corner performance",
         "All teams across the full season. Dot size reflects available rounds and each team keeps its own colour.",
     )
-    st.plotly_chart(
+    render_chart(
         straight_vs_corner_scatter(fps_q),
         use_container_width=True,
         config={"displayModeBar": False},
@@ -113,7 +112,7 @@ with teams_tab:
         )
 
     if fig_cc.data:
-        st.plotly_chart(
+        render_chart(
             fig_cc,
             use_container_width=True,
             config={"displayModeBar": False},
@@ -129,7 +128,7 @@ with teams_tab:
 
     with left:
         st.markdown("### Overall corner ranking")
-        st.plotly_chart(
+        render_chart(
             corner_profile_ranking(fps_q),
             use_container_width=True,
             config={"displayModeBar": False},
@@ -221,7 +220,7 @@ with teammates_tab:
 
     if ranking:
         st.markdown("### Pairing hierarchy")
-        st.plotly_chart(
+        render_chart(
             teammate_hierarchy_chart(ranking),
             use_container_width=True,
             config={"displayModeBar": False},
@@ -302,32 +301,16 @@ with drivers_tab:
     info = driver_info(driver, latest_round)
     team = info.get("team", "—")
     team_colour = TEAM_COLOURS.get(team, "#888888")
-    pu_colour = PU_COLOURS.get(info.get("pu", ""), "#888888")
     teammate = get_teammate(driver, latest_round)
     stats = driver_season_stats(all_fps, driver)
 
     st.markdown(
         f"""
-<div style="
-    border:1px solid rgba(255,255,255,0.10);
-    border-left:5px solid {team_colour};
-    border-radius:14px;
-    padding:18px 20px;
-    margin:10px 0 18px;
-    background:var(--ll-panel);
-">
-    <div style="font-size:0.78rem;letter-spacing:0.12em;text-transform:uppercase;color:{team_colour};font-weight:800;">
-        #{info.get('number', '')} · {driver}
-    </div>
-    <div style="font-size:1.65rem;font-weight:800;margin-top:4px;">
-        {driver_name(driver, latest_round)}
-    </div>
-    <div style="margin-top:5px;color:{team_colour};font-weight:700;">
-        {team}
-    </div>
-    <div style="font-size:0.92rem;margin-top:2px;color:{pu_colour};">
-        {info.get('pu', '—')} power unit
-    </div>
+<div class="ll-driver-hero" style="--driver-colour:{team_colour}">
+    <div class="code">#{info.get('number', '')} · {driver}</div>
+    <h2>{driver_name(driver, latest_round)}</h2>
+    <div class="team">{team}</div>
+    <div class="pu">{info.get('pu', '—')} power unit</div>
 </div>
         """,
         unsafe_allow_html=True,
@@ -353,14 +336,14 @@ with drivers_tab:
         "Grand Prix qualifying and representative Grand Prix pace are shown separately across every stored round. This is the complete season view.",
     )
 
-    st.plotly_chart(
+    render_chart(
         pace_trend_chart(all_fps, driver),
         use_container_width=True,
         config={"displayModeBar": False},
     )
 
     if stats["finish_history"]:
-        st.plotly_chart(
+        render_chart(
             finish_history_chart(
                 stats["finish_history"],
                 driver,
@@ -409,7 +392,7 @@ with drivers_tab:
                 ),
             )
 
-            st.plotly_chart(
+            render_chart(
                 teammate_gap_chart(
                     all_fps,
                     driver,
@@ -432,7 +415,7 @@ with drivers_tab:
         "Every driver ranked by average gap to the session reference in Grand Prix qualifying only.",
     )
 
-    st.plotly_chart(
+    render_chart(
         qualifying_ranking_chart(
             qualifying_ranking(all_fps)
         ),
@@ -469,7 +452,7 @@ with pu_tab:
     ]
 
     st.markdown("### Straight-line speed signal")
-    st.plotly_chart(
+    render_chart(
         pu_straight_speed_chart(fps_qh),
         use_container_width=True,
         config={"displayModeBar": False},
@@ -485,7 +468,7 @@ with pu_tab:
 
     with left:
         st.markdown("### ERS fingerprint")
-        st.plotly_chart(
+        render_chart(
             fingerprint_radar_chart(fps_r),
             use_container_width=True,
             config={"displayModeBar": False},
@@ -496,7 +479,7 @@ with pu_tab:
         st.caption(
             "Qualifying only. Race harvest ratios are not used because representative race laps occur under different conditions."
         )
-        st.plotly_chart(
+        render_chart(
             harvest_bars_chart(
                 fps_qh,
                 sessions=["Q", "SQ"],

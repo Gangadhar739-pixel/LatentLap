@@ -22,7 +22,6 @@ from app.ui import inject_global_css, page_header, section_header
 
 st.set_page_config(
     page_title="Ask the Engineer — LatentLap",
-    page_icon="💬",
     layout="wide",
 )
 inject_global_css()

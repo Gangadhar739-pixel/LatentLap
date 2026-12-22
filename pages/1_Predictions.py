@@ -24,7 +24,6 @@ from config import CIRCUITS, DRIVER_SUBSTITUTIONS, GRID_PENALTIES
 
 st.set_page_config(
     page_title="Predictions — LatentLap",
-    page_icon="🔮",
     layout="wide",
 )
 inject_global_css()

@@ -12,6 +12,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
+from app.plotly_theme import chart as render_chart
 from app.ui import inject_global_css, page_header, section_header
 from config import CIRCUITS, REGS
 from energy.charts import (
@@ -45,7 +46,6 @@ from fetcher import load_telemetry_extract
 
 st.set_page_config(
     page_title="Energy Estimation — LatentLap",
-    page_icon="🔋",
     layout="wide",
 )
 inject_global_css()
@@ -261,25 +261,25 @@ with tab_analysis:
 
             # Telemetry traces
             section_header("Observed Telemetry", "Speed, Throttle & Brake Traces")
-            st.plotly_chart(
+            render_chart(
                 telemetry_speed_distance_chart(kin_df, events=events, title_prefix=f"{sel_driver} — "),
                 use_container_width=True,
             )
             t_col1, t_col2 = st.columns(2)
             with t_col1:
-                st.plotly_chart(
+                render_chart(
                     telemetry_throttle_distance_chart(kin_df, title_prefix=f"{sel_driver} — "),
                     use_container_width=True,
                 )
             with t_col2:
-                st.plotly_chart(
+                render_chart(
                     telemetry_brake_distance_chart(kin_df, title_prefix=f"{sel_driver} — "),
                     use_container_width=True,
                 )
 
             # Segment energy & braking table
             section_header("Track Energy Breakdown", "Estimated Energy by Segment & Braking Zone")
-            st.plotly_chart(segment_energy_chart(segments_df), use_container_width=True)
+            render_chart(segment_energy_chart(segments_df), use_container_width=True)
 
             if events:
                 with st.expander("Detected Braking Events (Physics Breakdown)"):
@@ -307,13 +307,13 @@ with tab_analysis:
             section_header("Comparisons", "Lap-by-Lap & Driver Energy Comparison")
             c_left, c_right = st.columns(2)
             with c_left:
-                st.plotly_chart(
+                render_chart(
                     lap_energy_comparison_chart(df_sess if len(df_sess) > 1 else df_s),
                     use_container_width=True,
                 )
             with c_right:
                 comp_scope = df_sess if df_sess["driver"].nunique() > 1 else df_s
-                st.plotly_chart(driver_energy_comparison_chart(comp_scope), use_container_width=True)
+                render_chart(driver_energy_comparison_chart(comp_scope), use_container_width=True)
 
 
 # =====================================================================
@@ -382,23 +382,23 @@ with tab_ml:
         # Charts: performance comparison + error distribution
         p1, p2 = st.columns(2)
         with p1:
-            st.plotly_chart(model_performance_comparison_chart(metrics), use_container_width=True)
+            render_chart(model_performance_comparison_chart(metrics), use_container_width=True)
         with p2:
             if eval_df is not None and not eval_df.empty:
-                st.plotly_chart(error_distribution_chart(eval_df), use_container_width=True)
+                render_chart(error_distribution_chart(eval_df), use_container_width=True)
 
         # RF & XGBoost scatter plots
         if eval_df is not None and not eval_df.empty:
             s1, s2 = st.columns(2)
             with s1:
                 if "random_forest_pred_kj" in eval_df.columns:
-                    st.plotly_chart(
-                        model_predictions_scatter_chart(eval_df, "random_forest", "Random Forest", "#65baff"),
+                    render_chart(
+                        model_predictions_scatter_chart(eval_df, "random_forest", "Random Forest", "#26588A"),
                         use_container_width=True,
                     )
             with s2:
                 if "xgboost_pred_kj" in eval_df.columns:
-                    st.plotly_chart(
+                    render_chart(
                         model_predictions_scatter_chart(eval_df, "xgboost", "XGBoost", "#e10600"),
                         use_container_width=True,
                     )
@@ -408,13 +408,13 @@ with tab_ml:
         fi1, fi2 = st.columns(2)
         with fi1:
             if fi.get("random_forest"):
-                st.plotly_chart(
-                    feature_importance_chart(fi["random_forest"], "Random Forest", "#65baff"),
+                render_chart(
+                    feature_importance_chart(fi["random_forest"], "Random Forest", "#26588A"),
                     use_container_width=True,
                 )
         with fi2:
             if fi.get("xgboost"):
-                st.plotly_chart(
+                render_chart(
                     feature_importance_chart(fi["xgboost"], "XGBoost", "#e10600"),
                     use_container_width=True,
                 )

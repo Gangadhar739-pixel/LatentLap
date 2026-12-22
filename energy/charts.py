@@ -8,7 +8,7 @@ import numpy as np
 import pandas as pd
 import plotly.graph_objects as go
 
-from app.charts import DARK, _ax
+from app.plotly_theme import BASE, axis_style as _ax
 from app.data_loader import TEAM_COLOURS
 from energy.energy_calculator import BrakingEvent
 
@@ -29,7 +29,7 @@ def telemetry_speed_distance_chart(
             y=kin_df["Speed"],
             mode="lines",
             name="Speed (kph) [Observed]",
-            line=dict(color="#65baff", width=2.2),
+            line=dict(color="#26588A", width=2.2),
             hovertemplate="Dist: %{x:.0f} m<br>Speed: %{y:.1f} kph<extra></extra>",
         )
     )
@@ -43,11 +43,11 @@ def telemetry_speed_distance_chart(
                 line_width=0,
                 annotation_text=f"B{ev.event_index + 1}" if ev.event_index < 12 else None,
                 annotation_position="top left",
-                annotation_font=dict(size=9, color="#ff6b61"),
+                annotation_font=dict(size=9, color="#C8423B"),
             )
 
     fig.update_layout(
-        **DARK,
+        **BASE,
         title=dict(text=f"{title_prefix}Speed vs Distance (with Braking Zones)", font=dict(size=14)),
         xaxis=dict(**_ax(), title="Distance (m)"),
         yaxis=dict(**_ax(), title="Speed (kph)"),
@@ -71,12 +71,12 @@ def telemetry_throttle_distance_chart(kin_df: pd.DataFrame, title_prefix: str = 
             name="Throttle (%) [Observed]",
             fill="tozeroy",
             fillcolor="rgba(116, 214, 164, 0.14)",
-            line=dict(color="#74d6a4", width=1.8),
+            line=dict(color="#138170", width=1.8),
             hovertemplate="Dist: %{x:.0f} m<br>Throttle: %{y:.1f}%<extra></extra>",
         )
     )
     fig.update_layout(
-        **DARK,
+        **BASE,
         title=dict(text=f"{title_prefix}Throttle vs Distance", font=dict(size=14)),
         xaxis=dict(**_ax(), title="Distance (m)"),
         yaxis=dict(**_ax(), title="Throttle (%)", range=[0, 105]),
@@ -105,7 +105,7 @@ def telemetry_brake_distance_chart(kin_df: pd.DataFrame, title_prefix: str = "")
         )
     )
     fig.update_layout(
-        **DARK,
+        **BASE,
         title=dict(text=f"{title_prefix}Brake vs Distance", font=dict(size=14)),
         xaxis=dict(**_ax(), title="Distance (m)"),
         yaxis=dict(**_ax(), title="Brake (0–1)", range=[-0.05, 1.15]),
@@ -135,7 +135,7 @@ def segment_energy_chart(segments_df: pd.DataFrame) -> go.Figure:
             x=labels,
             y=active["braking_ke_loss_kj"],
             name="Braking KE Loss (kJ) [Physics Estimate]",
-            marker_color="#65baff",
+            marker_color="#26588A",
             opacity=0.8,
         )
     )
@@ -150,7 +150,7 @@ def segment_energy_chart(segments_df: pd.DataFrame) -> go.Figure:
     )
 
     fig.update_layout(
-        **DARK,
+        **BASE,
         title=dict(text="Estimated Energy by Track Segment (Physics Proxy)", font=dict(size=14)),
         xaxis=dict(**_ax(), title="Track Segment", tickangle=-28),
         yaxis=dict(**_ax(), title="Energy (kJ)"),
@@ -169,7 +169,7 @@ def lap_energy_comparison_chart(laps_df: pd.DataFrame) -> go.Figure:
     work = laps_df.sort_values(["driver", "lap_number"]).copy()
     for drv, grp in work.groupby("driver"):
         team = str(grp["team"].iloc[0]) if "team" in grp.columns else "Unknown"
-        colour = TEAM_COLOURS.get(team, "#65baff")
+        colour = TEAM_COLOURS.get(team, "#26588A")
         fig.add_trace(
             go.Scatter(
                 x=grp["lap_number"],
@@ -187,7 +187,7 @@ def lap_energy_comparison_chart(laps_df: pd.DataFrame) -> go.Figure:
         )
 
     fig.update_layout(
-        **DARK,
+        **BASE,
         title=dict(text="Lap-by-Lap Estimated Recoverable Energy (Physics Proxy)", font=dict(size=14)),
         xaxis=dict(**_ax(), title="Lap Number"),
         yaxis=dict(**_ax(), title="Estimated Recoverable Energy (kJ)"),
@@ -211,7 +211,7 @@ def driver_energy_comparison_chart(laps_df: pd.DataFrame) -> go.Figure:
         .sort_values("estimated_recoverable_energy_kj", ascending=False)
     )
 
-    colours = [TEAM_COLOURS.get(t, "#65baff") for t in agg["team"]]
+    colours = [TEAM_COLOURS.get(t, "#26588A") for t in agg["team"]]
     fig.add_trace(
         go.Bar(
             x=agg["driver"],
@@ -228,13 +228,13 @@ def driver_energy_comparison_chart(laps_df: pd.DataFrame) -> go.Figure:
             y=agg["total_braking_ke_loss_kj"],
             mode="markers",
             name="Total Braking KE Loss (kJ)",
-            marker=dict(color="#f4f7fb", size=8, symbol="diamond"),
+            marker=dict(color="#1B2A41", size=8, symbol="diamond"),
             hovertemplate="<b>%{x}</b><br>Braking KE Loss: %{y:.1f} kJ<extra></extra>",
         )
     )
 
     fig.update_layout(
-        **DARK,
+        **BASE,
         title=dict(text="Driver Energy Comparison (Mean per Lap — Physics Estimate)", font=dict(size=14)),
         xaxis=dict(**_ax(), title="Driver"),
         yaxis=dict(**_ax(), title="Energy (kJ)"),
@@ -247,7 +247,7 @@ def model_predictions_scatter_chart(
     eval_df: pd.DataFrame,
     model_key: str,
     model_label: str,
-    colour: str = "#65baff",
+    colour: str = "#26588A",
 ) -> go.Figure:
     """Actual physics target vs ML model predicted values on held-out test split."""
     fig = go.Figure()
@@ -272,7 +272,7 @@ def model_predictions_scatter_chart(
             y=[lo, hi],
             mode="lines",
             name="Ideal 1:1",
-            line=dict(color="#74d6a4", dash="dash", width=1.5),
+            line=dict(color="#138170", dash="dash", width=1.5),
         )
     )
     fig.add_trace(
@@ -288,7 +288,7 @@ def model_predictions_scatter_chart(
     )
 
     fig.update_layout(
-        **DARK,
+        **BASE,
         title=dict(text=f"{model_label} Predictions vs Physics Proxy (Held-Out Test)", font=dict(size=14)),
         xaxis=dict(**_ax(), title="Physics Proxy Target (kJ)"),
         yaxis=dict(**_ax(), title=f"{model_label} Predicted (kJ)"),
@@ -320,11 +320,11 @@ def model_performance_comparison_chart(metrics: dict[str, Any]) -> go.Figure:
     maes = [e[1] for e in entries]
     rmses = [e[2] for e in entries]
 
-    fig.add_trace(go.Bar(x=names, y=maes, name="MAE (kJ)", marker_color="#65baff"))
+    fig.add_trace(go.Bar(x=names, y=maes, name="MAE (kJ)", marker_color="#26588A"))
     fig.add_trace(go.Bar(x=names, y=rmses, name="RMSE (kJ)", marker_color="#e10600"))
 
     fig.update_layout(
-        **DARK,
+        **BASE,
         title=dict(text="Model & Baseline Error Comparison (Lower is Better)", font=dict(size=14)),
         xaxis=dict(**_ax(), title="Model / Baseline"),
         yaxis=dict(**_ax(), title="Error (kJ)"),
@@ -334,7 +334,7 @@ def model_performance_comparison_chart(metrics: dict[str, Any]) -> go.Figure:
     return fig
 
 
-def feature_importance_chart(importances: list[dict[str, Any]], model_label: str, colour: str = "#65baff") -> go.Figure:
+def feature_importance_chart(importances: list[dict[str, Any]], model_label: str, colour: str = "#26588A") -> go.Figure:
     """Horizontal bar chart of top ML feature importances."""
     fig = go.Figure()
     if not importances:
@@ -352,7 +352,7 @@ def feature_importance_chart(importances: list[dict[str, Any]], model_label: str
         )
     )
     fig.update_layout(
-        **DARK,
+        **BASE,
         title=dict(text=f"{model_label} — Top Feature Importances", font=dict(size=14)),
         xaxis=dict(**_ax(), title="Relative Importance"),
         yaxis=dict(**_ax(), title=""),
@@ -372,7 +372,7 @@ def error_distribution_chart(eval_df: pd.DataFrame) -> go.Figure:
             go.Histogram(
                 x=eval_df["random_forest_error_kj"],
                 name="Random Forest Error (kJ)",
-                marker_color="#65baff",
+                marker_color="#26588A",
                 opacity=0.65,
                 nbinsx=25,
             )
@@ -388,9 +388,9 @@ def error_distribution_chart(eval_df: pd.DataFrame) -> go.Figure:
             )
         )
 
-    fig.add_vline(x=0.0, line_dash="dash", line_color="#74d6a4")
+    fig.add_vline(x=0.0, line_dash="dash", line_color="#138170")
     fig.update_layout(
-        **DARK,
+        **BASE,
         title=dict(text="Prediction Error Distribution (Predicted − Physics Target)", font=dict(size=14)),
         xaxis=dict(**_ax(), title="Residual Error (kJ)"),
         yaxis=dict(**_ax(), title="Count"),

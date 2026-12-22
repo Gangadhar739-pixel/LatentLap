@@ -6,7 +6,7 @@ SQ, but keeps those sessions distinct and exposes the sample size.
 
 import plotly.graph_objects as go
 
-from app.charts import DARK, _ax
+from app.plotly_theme import BASE, axis_style as _ax
 from app.data_loader import TEAM_COLOURS, get_circuits_with_data
 
 
@@ -18,8 +18,8 @@ def pace_trend_chart(fps, driver_code):
 
     fig = go.Figure()
     for data, name, colour in (
-        (q_fps, "GP Qualifying", "#00D2BE"),
-        (r_fps, "Grand Prix Pace", "#FF8000"),
+        (q_fps, "GP Qualifying", "#0A796E"),
+        (r_fps, "Grand Prix Pace", "#B65C06"),
     ):
         if not data:
             continue
@@ -39,7 +39,7 @@ def pace_trend_chart(fps, driver_code):
 
     rounds = sorted({f.race_round for f in q_fps + r_fps})
     fig.update_layout(
-        **DARK,
+        **BASE,
         title=dict(text=f"{driver_code} — 2026 GP Pace Trend", font=dict(size=13)),
         xaxis=dict(
             **_ax(), title="Round", tickmode="array", tickvals=rounds,
@@ -71,18 +71,18 @@ def finish_history_chart(history, driver_code, team_colour="#FF1E00"):
     if dnf_r:
         fig.add_trace(go.Scatter(
             x=dnf_r, y=[21] * len(dnf_r), mode="markers", name="DNF / NC",
-            marker=dict(size=13, color="#FF4444", symbol="x", line=dict(width=2)),
+            marker=dict(size=13, color="#C8423B", symbol="x", line=dict(width=2)),
             customdata=[circuit_map.get(r, f"R{r}") for r in dnf_r],
             hovertemplate="<b>%{customdata}</b><br>Did not finish<extra></extra>",
         ))
     fig.add_hrect(
         y0=0.5, y1=3.5, fillcolor="rgba(255,215,0,0.08)", line_width=0,
-        annotation_text="Podium", annotation_font_color="#FFD700",
+        annotation_text="Podium", annotation_font_color="#986000",
         annotation_position="top left",
     )
     ticks = sorted(set(rounds))
     fig.update_layout(
-        **DARK,
+        **BASE,
         title=dict(text=f"{driver_code} — Grand Prix Finishing Position by Round", font=dict(size=13)),
         xaxis=dict(
             **_ax(), title="Round", tickmode="array", tickvals=ticks,
@@ -134,9 +134,9 @@ def teammate_gap_chart(fps, driver1, driver2, circuit_map, team_colour="#FF1E00"
         ),
         name="Gap",
     ))
-    fig.add_hline(y=0, line_color="#888", line_width=1)
+    fig.add_hline(y=0, line_color="#59687E", line_width=1)
     fig.update_layout(
-        **DARK,
+        **BASE,
         title=dict(text=f"Qualifying H2H: {driver1} vs {driver2}", font=dict(size=14)),
         xaxis=dict(**_ax()),
         yaxis=dict(**_ax(), title=f"Lap time gap: {driver1} − {driver2} (s)"),
@@ -144,7 +144,7 @@ def teammate_gap_chart(fps, driver1, driver2, circuit_map, team_colour="#FF1E00"
         annotations=[dict(
             text=f"Negative = {driver1} faster | Positive = {driver2} faster · Q and SQ shown separately",
             xref="paper", yref="paper", x=0, y=-0.20, showarrow=False,
-            font=dict(color="#888", size=9),
+            font=dict(color="#59687E", size=9),
         )],
     )
     return fig
@@ -154,11 +154,11 @@ def teammate_hierarchy_chart(ranking):
     """Overall Q+SQ median gaps for every teammate era seen this season."""
     labels = [f"{r['faster']} vs {r['slower']} · {r.get('round_label', '')}" for r in ranking]
     gaps = [r["gap_s"] for r in ranking]
-    cols = [TEAM_COLOURS.get(r["team"], "#888") for r in ranking]
+    cols = [TEAM_COLOURS.get(r["team"], "#59687E") for r in ranking]
     fig = go.Figure(go.Bar(
         y=labels, x=gaps, orientation="h", marker_color=cols,
         text=[f"{gap:.3f}s" for gap in gaps], textposition="outside",
-        textfont=dict(color="#E0E0E0", size=11),
+        textfont=dict(color="#1B2A41", size=11),
         customdata=[
             (
                 r["team"], r["faster"], r["faster_wins"], r["slower_wins"],
@@ -178,7 +178,7 @@ def teammate_hierarchy_chart(ranking):
         ),
     ))
     fig.update_layout(
-        **DARK,
+        **BASE,
         title=dict(
             text=(
                 "Intra-Team Qualifying Battle — Overall Q + SQ Median Gap<br>"

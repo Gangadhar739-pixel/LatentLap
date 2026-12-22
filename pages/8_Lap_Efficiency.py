@@ -9,6 +9,7 @@ import streamlit as st
 import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from app.plotly_theme import SERIES, chart as render_chart
 from app.ui import inject_global_css, page_header
 from energy.lap_work import FEATURES, KEY, OUT
 
@@ -33,7 +34,8 @@ compare, drivers, models = st.tabs(
     ["Lap comparison", "Drivers & seasons", "ML validation & SHAP"]
 )
 with compare:
-    a, b, c, d = st.columns(4)
+    with st.container(key="lap_filters"):
+        a, b, c, d = st.columns(4)
     year = a.selectbox("Race year", list(cfg["sessions"]))
     driver = b.selectbox("Car number", cfg["drivers"])
     race = laps[(laps.year == year) & (laps.driver == driver)].set_index("lap")
@@ -58,8 +60,10 @@ with compare:
     st.caption(
         f"{zone} · {lo:,}–{hi:,} m from the start line. Each card shows the comparison value and its change."
     )
+    with st.container(key="lap_metrics"):
+        cards = st.columns(4)
     for col, label, v, u, unit in zip(
-        st.columns(4),
+        cards,
         ["Lap time", "Lap work", "Section time", "Section work"],
         [second.lap_s, second.work_mj, *windows(other).loc[zone]],
         [first.lap_s, first.work_mj, *windows(ref).loc[zone]],
@@ -74,18 +78,20 @@ with compare:
         )
     left, right = st.columns([3, 2])
     with left:
+        st.markdown("**Work difference by section**")
+        st.caption("Left of zero uses less work. Right of zero uses more.")
         fig = px.bar(
             delta.reset_index(),
             x="work_mj",
             y="section",
             orientation="h",
             color=delta.work_mj > 0,
-            color_discrete_map={True: "#ff565f", False: "#37d6ba"},
+            color_discrete_map={True: "#C8423B", False: "#138170"},
             labels={"work_mj": "Change in work (MJ)", "section": ""},
-            hover_data=["seconds"],
+            hover_data={"seconds":":+.3f","work_mj":":+.3f"},
         )
         fig.update_layout(showlegend=False, height=300, margin={"t": 10, "b": 15})
-        st.plotly_chart(fig, use_container_width=True)
+        render_chart(fig, use_container_width=True)
     with right:
         st.markdown("**Where did extra work buy little time?**")
         limit = st.number_input("Small time gain (s)", 0.0, 1.0, 0.05, 0.01)
@@ -155,7 +161,8 @@ with compare:
             "Distance trace", ["speed", "throttle", "cumulative_mj"], horizontal=True
         )
         fig = px.line(
-            trace,
+            color_discrete_sequence=SERIES,
+            data_frame=trace,
             x="distance_m",
             y=channel,
             color="Lap",
@@ -166,8 +173,8 @@ with compare:
                 "cumulative_mj": "Cumulative work (MJ)",
             },
         )
-        fig.add_vrect(x0=lo, x1=hi, fillcolor="#ff565f", opacity=0.12, line_width=0)
-        st.plotly_chart(fig, use_container_width=True)
+        fig.add_vrect(x0=lo, x1=hi, fillcolor="#C8423B", opacity=0.12, line_width=0)
+        render_chart(fig, use_container_width=True)
 
 with drivers:
     st.subheader("Same circuit, different race conditions")
@@ -183,7 +190,8 @@ with drivers:
     st.dataframe(overview.round(3), use_container_width=True)
     metric = st.radio("Vertical axis", ["work_mj", "score", "lap_s"], horizontal=True)
     fig = px.scatter(
-        laps.assign(Car=laps.driver.astype(str)),
+        color_discrete_sequence=SERIES,
+        data_frame=laps.assign(Car=laps.driver.astype(str)),
         x="lap",
         y=metric,
         color="Car",
@@ -196,7 +204,7 @@ with drivers:
             "lap_s": "Time (s)",
         },
     )
-    st.plotly_chart(fig, use_container_width=True)
+    render_chart(fig, use_container_width=True)
     st.caption(
         f"Experimental score = work × (lap time / car’s best clean time in that race)^{cfg['time_weight']}. Lower is better for this weighting. There is no validated exchange rate between seconds and MJ."
     )
@@ -259,7 +267,7 @@ with models:
             "Mean absolute SHAP": impacts[FEATURES].abs().mean().values,
         }
     )
-    st.plotly_chart(
+    render_chart(
         px.bar(
             chart,
             x="Contribution",

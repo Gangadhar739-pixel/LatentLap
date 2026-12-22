@@ -11,18 +11,7 @@ from app.data_loader import (PU_COLOURS, TEAM_COLOURS, PU_ORDER,
                               FACTORY_TEAMS, SIG_COLOURS,
                               get_circuits_with_data)
 
-# ── Dark layout base (NO xaxis/yaxis here — pass per chart to avoid duplicate kwarg crash)
-DARK = dict(
-    paper_bgcolor="#22324A",
-    plot_bgcolor="#25364E",
-    font=dict(color="#E3EDFA", family="Arial, sans-serif", size=12),
-    legend=dict(bgcolor="#25364E", bordercolor="#405571", borderwidth=1),
-    margin=dict(l=60, r=60, t=70, b=60),
-)
-
-def _ax():
-    """Shared dark axis style."""
-    return dict(gridcolor="#405571", zerolinecolor="#444", linecolor="#333")
+from app.plotly_theme import BASE, axis_style as _ax
 
 def _hex_rgba(hex_col, alpha=0.08):
     """Convert #RRGGBB to rgba(r,g,b,alpha) — Plotly doesn't support 8-digit hex."""
@@ -76,7 +65,7 @@ def season_evolution_chart(fps, sessions=None):
 
     tick_labels = [circuit_map.get(r, f"R{r}")[:3].upper() for r in all_rounds]
     fig.update_layout(
-        **DARK,
+        **BASE,
         title=dict(text="PU Performance Evolution — Best Car per PU<br>"
                         "<sup style='color:#888'>Baseline: fastest car of each session (0%). "
                         "Lower = closer to session-topping pace.</sup>",
@@ -120,18 +109,18 @@ def harvest_bars_chart(fps, sessions=None):
             y=drivers, x=means, orientation="h", name=pu,
             marker_color=colour, opacity=0.85,
             error_x=dict(type="data", array=stds,
-                        color="rgba(255,255,255,0.35)", thickness=1.5, width=4),
+                        color="rgba(31,58,95,0.35)", thickness=1.5, width=4),
             customdata=list(zip(teams, [f"{m:.3f}" for m in means], ns)),
             hovertemplate="<b>%{y}</b> — %{customdata[0]}<br>Ratio: %{customdata[1]}<br>Rounds: %{customdata[2]}<extra></extra>",
         ))
 
-    fig.add_vline(x=1.0, line_dash="dash", line_color="rgba(255,255,255,0.3)",
+    fig.add_vline(x=1.0, line_dash="dash", line_color="rgba(31,58,95,0.3)",
                   annotation_text="Theoretical Max",
-                  annotation_font_color="rgba(255,255,255,0.4)",
+                  annotation_font_color="rgba(31,58,95,0.4)",
                   annotation_position="top right")
     all_means = [np.mean(v["ratios"]) for _, v in sorted_d if v["ratios"]]
     fig.update_layout(
-        **DARK,
+        **BASE,
         title=dict(text="ERS Braking Harvest Efficiency", font=dict(size=14)),
         xaxis=dict(**_ax(), title="Braking Harvest Ratio",
                    range=[0.5, (max(all_means) + 0.12) if all_means else 1.1]),
@@ -190,14 +179,14 @@ def fingerprint_radar_chart(fps):
             customdata=[[f"{r_raw[0]:.3f}%", f"{r_raw[1]:.3f}", f"{r_raw[2]:+.1f}kph", f"{r_raw[3]:+.1f}kph"] + [""]] * len(vals),
         ))
     fig.update_layout(
-        paper_bgcolor="#22324A",
-        font=dict(color="#E3EDFA", family="Arial, sans-serif", size=12),
+        paper_bgcolor="#FFFFFF",
+        font=dict(color="#1B2A41", family="Arial, sans-serif", size=12),
         polar=dict(
-            bgcolor="#25364E",
-            radialaxis=dict(visible=True, range=[0, 1], gridcolor="#405571", showticklabels=False),
-            angularaxis=dict(gridcolor="#405571", tickfont=dict(color="#E0E0E0", size=11)),
+            bgcolor="#FFFFFF",
+            radialaxis=dict(visible=True, range=[0, 1], gridcolor="#E8ECF3", showticklabels=False),
+            angularaxis=dict(gridcolor="#E8ECF3", tickfont=dict(color="#1B2A41", size=11)),
         ),
-        legend=dict(bgcolor="#25364E", bordercolor="#405571"),
+        legend=dict(bgcolor="#FFFFFF", bordercolor="#E8ECF3"),
         title=dict(text="ERS PU Fingerprint — Factory Teams Only", font=dict(size=14)),
         height=480,
     )
@@ -237,7 +226,7 @@ def pu_straight_speed_chart(fps):
 
     tick_labels = [circuit_map.get(r, f"R{r}")[:3].upper() for r in all_rounds]
     fig.update_layout(
-        **DARK,
+        **BASE,
         title=dict(text="Straight-Line Speed Delta — Factory Teams (Qualifying)<br>"
                         "<sup style='color:#888'>Baseline: fastest car of each session = 0. "
                         "Positive = faster than that session's reference on the straights.</sup>",
@@ -275,7 +264,7 @@ def straight_vs_corner_scatter(fps):
     # median gives rho=+0.927 and a defensible order.
     str_avg = [np.median(team_data[t]["str"]) if team_data[t]["str"] else 0 for t in teams]
     cor_avg = [np.median(team_data[t]["cor"]) if team_data[t]["cor"] else 0 for t in teams]
-    colours = [TEAM_COLOURS.get(t, PU_COLOURS.get(team_data[t]["pu"], "#888")) for t in teams]
+    colours = [TEAM_COLOURS.get(t, PU_COLOURS.get(team_data[t]["pu"], "#59687E")) for t in teams]
     n_rdns  = [len(team_data[t]["str"]) for t in teams]
 
     fig = go.Figure()
@@ -284,11 +273,11 @@ def straight_vs_corner_scatter(fps):
         mode="markers+text",
         text=teams,
         textposition="top center",
-        textfont=dict(size=9, color="#E0E0E0"),
+        textfont=dict(size=9, color="#1B2A41"),
         marker=dict(
             color=colours,
             size=[max(10, n * 1.5) for n in n_rdns],
-            line=dict(color="rgba(255,255,255,0.5)", width=1),
+            line=dict(color="rgba(31,58,95,0.5)", width=1),
         ),
         customdata=list(zip(teams, [team_data[t]["pu"] for t in teams],
                            [f"{v:+.1f}" for v in str_avg],
@@ -321,7 +310,7 @@ def straight_vs_corner_scatter(fps):
                           font=dict(color="#333", size=9), showarrow=False)
 
     fig.update_layout(
-        **DARK,
+        **BASE,
         title=dict(text="2026 — Team Performance Profile: Straight vs Corner<br>"
                         "<sup style='color:#888'>Baseline: session-fastest car = 0. All values are season "
                         "averages of per-session deltas — negative is normal (the reference is the fastest car).</sup>",
@@ -348,7 +337,7 @@ def corner_profile_ranking(fps):
                       key=lambda x: -np.median(x[1]["cor"]) if x[1]["cor"] else 0)
     teams   = [t for t, _ in sorted_t]
     cors    = [np.median(v["cor"]) if v["cor"] else 0 for _, v in sorted_t]
-    colours = [PU_COLOURS.get(v["pu"], "#888") for _, v in sorted_t]
+    colours = [PU_COLOURS.get(v["pu"], "#59687E") for _, v in sorted_t]
     ns      = [len(v["cor"]) for _, v in sorted_t]
 
     fig = go.Figure(go.Bar(
@@ -359,7 +348,7 @@ def corner_profile_ranking(fps):
     ))
     fig.add_vline(x=0, line_color="#555", line_width=1)
     fig.update_layout(
-        **DARK,
+        **BASE,
         title=dict(text="Corner Performance Ranking — All Teams (Qualifying)<br>"
                         "<sup style='color:#888'>Baseline: session-fastest car = 0. "
                         "Less negative = closer to reference pace in corners. "
@@ -405,9 +394,9 @@ def teammate_gap_chart(fps, driver1, driver2, circuit_map, team_colour="#FF1E00"
         ),
         name="Gap",
     ))
-    fig.add_hline(y=0, line_color="#888", line_width=1)
+    fig.add_hline(y=0, line_color="#59687E", line_width=1)
     fig.update_layout(
-        **DARK,
+        **BASE,
         title=dict(
             text=f"Qualifying H2H: {driver1} vs {driver2}",
             font=dict(size=14),
@@ -418,7 +407,7 @@ def teammate_gap_chart(fps, driver1, driver2, circuit_map, team_colour="#FF1E00"
         annotations=[dict(
             text=f"Negative = {driver1} faster  |  Positive = {driver2} faster",
             xref="paper", yref="paper", x=0, y=-0.18,
-            showarrow=False, font=dict(color="#888", size=9)
+            showarrow=False, font=dict(color="#59687E", size=9)
         )],
     )
     return fig
@@ -433,7 +422,7 @@ def pace_trend_chart(fps, driver_code):
     r_fps = sorted([fp for fp in d_fps if fp.session_type in ("R", "S")],  key=lambda f: f.race_round)
 
     fig = go.Figure()
-    for data, name, colour in [(q_fps, "Qualifying", "#00D2BE"), (r_fps, "Race Pace", "#FF8000")]:
+    for data, name, colour in [(q_fps, "Qualifying", "#0A796E"), (r_fps, "Race Pace", "#B65C06")]:
         if data:
             labels = [circuit_map.get(f.race_round, f"R{f.race_round}") for f in data]
             fig.add_trace(go.Scatter(
@@ -445,7 +434,7 @@ def pace_trend_chart(fps, driver_code):
                 hovertemplate=f"<b>%{{customdata[0]}}</b><br>{name}: %{{customdata[1]}}<extra></extra>",
             ))
     fig.update_layout(
-        **DARK,
+        **BASE,
         title=dict(text=f"{driver_code} — 2026 Pace Trend", font=dict(size=13)),
         xaxis=dict(**_ax(), title="Round"),
         yaxis=dict(**_ax(), title="Gap to Leader (%)", autorange="reversed"),
@@ -482,7 +471,7 @@ def strategy_chart(optimal):
             name="Harvest (MJ)",
             x=_centres(h_segs), width=_widths(h_segs),
             y=[s.optimal_harvest for s in h_segs],
-            marker_color="#00C851", opacity=0.85,
+            marker_color="#138170", opacity=0.85,
             customdata=[(s.seg_type, s.max_harvest, s.d_start, s.d_end) for s in h_segs],
             hovertemplate="<b>%{customdata[2]:.0f}-%{customdata[3]:.0f}m</b> "
                           "(%{customdata[0]})<br>"
@@ -493,7 +482,7 @@ def strategy_chart(optimal):
             name="Deploy (MJ)",
             x=_centres(d_segs), width=_widths(d_segs),
             y=[-s.optimal_deploy for s in d_segs],
-            marker_color="#FF4444", opacity=0.85,
+            marker_color="#C8423B", opacity=0.85,
             customdata=[(s.seg_type, s.max_deploy, s.d_start, s.d_end) for s in d_segs],
             hovertemplate="<b>%{customdata[2]:.0f}-%{customdata[3]:.0f}m</b> "
                           "(%{customdata[0]})<br>"
@@ -508,7 +497,7 @@ def strategy_chart(optimal):
         soc_y += [s.soc_entry, s.soc_exit]
     fig.add_trace(go.Scatter(
         x=soc_x, y=soc_y, name="Battery SoC",
-        line=dict(color="#FFD700", width=2, dash="dot"),
+        line=dict(color="#986000", width=2, dash="dot"),
         yaxis="y2",
         hovertemplate="%{x:.0f}m<br>SoC: %{y:.3f} MJ<extra></extra>",
     ))
@@ -516,7 +505,7 @@ def strategy_chart(optimal):
     lap_end = segs[-1].d_end if segs else 0
 
     fig.update_layout(
-        **DARK,
+        **BASE,
         title=dict(
             text=f"ERS Strategy — {optimal.circuit_name} [{optimal.session_type}]  "
                  f"· Harvest limit: {optimal.harvest_limit_mj:.1f} MJ",
@@ -530,7 +519,7 @@ def strategy_chart(optimal):
         yaxis={**_ax(), "title": "Energy (MJ)",
                "zeroline": True, "zerolinecolor": "#555"},
         yaxis2=dict(title="Battery SoC (MJ)", overlaying="y", side="right",
-                    range=[-0.1, 4.3], gridcolor="#405571", color="#FFD700"),
+                    range=[-0.1, 4.3], gridcolor="#E8ECF3", color="#986000"),
         barmode="overlay", height=400,
     )
     return fig
@@ -551,15 +540,15 @@ def soc_flow_chart(optimal):
         x=x, y=y, mode="lines",
         name="Battery SoC",
         fill="tozeroy",
-        fillcolor=_hex_rgba("#FFD700", 0.10),
-        line=dict(color="#FFD700", width=2.5),
+        fillcolor=_hex_rgba("#986000", 0.10),
+        line=dict(color="#986000", width=2.5),
         hovertemplate="Distance: %{x:.0f}m<br>SoC: %{y:.3f} MJ<extra></extra>",
     ))
-    fig.add_hrect(y0=0, y1=0.2, fillcolor=_hex_rgba("#FF4444", 0.15), line_width=0,
+    fig.add_hrect(y0=0, y1=0.2, fillcolor=_hex_rgba("#C8423B", 0.15), line_width=0,
                   annotation_text="Critical", annotation_position="right",
-                  annotation_font_color="#FF4444")
+                  annotation_font_color="#C8423B")
     fig.update_layout(
-        **DARK,
+        **BASE,
         title=dict(text="Battery SoC — Lap Profile", font=dict(size=13)),
         xaxis=dict(**_ax(), title="Distance (m)"),
         yaxis=dict(**_ax(), title="Battery SoC (MJ)", range=[-0.1, 4.3]),
@@ -590,7 +579,7 @@ def upgrade_timeline_chart(events, all_teams=None):
     for u in events:
         if u["team"] not in team_y:
             continue
-        colour = SIG_COLOURS.get(u["significance"], "#888")
+        colour = SIG_COLOURS.get(u["significance"], "#59687E")
         symbol = "diamond-open" if u["incoming"] else "circle"
         size   = 18 if u["significance"] == "new_car" else 14 if u["significance"] == "major" else 10
         note   = u["note"][:90] + "..." if len(u["note"]) > 90 else u["note"]
@@ -607,13 +596,13 @@ def upgrade_timeline_chart(events, all_teams=None):
         ))
 
     fig.update_layout(
-        paper_bgcolor="#22324A", plot_bgcolor="#25364E",
-        font=dict(color="#E0E0E0", family="monospace"),
+        paper_bgcolor="#FFFFFF", plot_bgcolor="#FFFFFF",
+        font=dict(color="#1B2A41", family="monospace"),
         title=dict(text="2026 — Team Upgrade Timeline (All 11 Teams)", font=dict(size=14)),
-        xaxis=dict(title="Race Round", gridcolor="#405571", dtick=1, range=[0.5, 24]),
+        xaxis=dict(title="Race Round", gridcolor="#E8ECF3", dtick=1, range=[0.5, 24]),
         yaxis=dict(tickmode="array", tickvals=list(team_y.values()),
-                   ticktext=list(team_y.keys()), gridcolor="#405571"),
-        legend=dict(bgcolor="#25364E", bordercolor="#405571"),
+                   ticktext=list(team_y.keys()), gridcolor="#E8ECF3"),
+        legend=dict(bgcolor="#FFFFFF", bordercolor="#E8ECF3"),
         height=max(450, len(all_teams) * 55 + 100),
         margin=dict(l=130, r=40, t=70, b=60),
         hovermode="closest",
@@ -666,7 +655,7 @@ def corner_class_ranking(fps):
     fig = go.Figure()
     class_offsets = {c: i for i, c in enumerate(shown)}
     class_labels  = {"slow": "Slow (<130 kph)", "medium": "Medium (130–210)", "fast": "Fast (>210)"}
-    class_colours = {"slow": "#FF4444", "medium": "#FFD700", "fast": "#00C851"}
+    class_colours = {"slow": "#C8423B", "medium": "#986000", "fast": "#138170"}
 
     # Order teams by slow-corner performance (or first shown class).
     # Median across sessions: class buckets hold fewer corners per lap than
@@ -692,7 +681,7 @@ def corner_class_ranking(fps):
         ))
 
     fig.update_layout(
-        **DARK,
+        **BASE,
         title=dict(
             text="Corner Performance by Speed Class — Season Aggregate<br>"
                  "<sup style='color:#888'>Baseline: session-fastest car = 0 · Qualifying only · "
@@ -732,17 +721,17 @@ def finish_history_chart(history, driver_code, team_colour="#FF1E00"):
     if dnf_r:
         fig.add_trace(go.Scatter(
             x=dnf_r, y=[21] * len(dnf_r), mode="markers", name="DNF / NC",
-            marker=dict(size=13, color="#FF4444", symbol="x", line=dict(width=2)),
+            marker=dict(size=13, color="#C8423B", symbol="x", line=dict(width=2)),
             customdata=[circuit_map.get(r, f"R{r}") for r in dnf_r],
             hovertemplate="<b>%{customdata}</b><br>Did not finish<extra></extra>",
         ))
-    fig.add_hrect(y0=0.5, y1=3.5, fillcolor=_hex_rgba("#FFD700", 0.08),
+    fig.add_hrect(y0=0.5, y1=3.5, fillcolor=_hex_rgba("#986000", 0.08),
                   line_width=0, annotation_text="Podium",
-                  annotation_font_color="#FFD700", annotation_position="top left")
+                  annotation_font_color="#986000", annotation_position="top left")
 
     ticks = sorted(set(rounds))
     fig.update_layout(
-        **DARK,
+        **BASE,
         title=dict(text=f"{driver_code} — Finishing Position by Round", font=dict(size=13)),
         xaxis=dict(**_ax(), title="Round", tickmode="array", tickvals=ticks,
                    ticktext=[circuit_map.get(r, f"R{r}")[:3].upper() for r in ticks]),
@@ -757,7 +746,7 @@ def qualifying_ranking_chart(ranking):
     """All drivers ranked by average qualifying gap to pole."""
     drivers = [r["driver"] for r in ranking]
     gaps    = [r["avg_gap"] for r in ranking]
-    colours = [TEAM_COLOURS.get(r["team"], "#888") for r in ranking]
+    colours = [TEAM_COLOURS.get(r["team"], "#59687E") for r in ranking]
 
     fig = go.Figure(go.Bar(
         y=drivers, x=gaps, orientation="h", marker_color=colours,
@@ -768,7 +757,7 @@ def qualifying_ranking_chart(ranking):
                        "Sessions: %{customdata[3]}<extra></extra>"),
     ))
     fig.update_layout(
-        **DARK,
+        **BASE,
         title=dict(text="Qualifying Pace Ranking — Average Gap to Pole<br>"
                         "<sup style='color:#888'>Lower is better · all Q and SQ sessions</sup>",
                    font=dict(size=14)),
@@ -783,12 +772,12 @@ def teammate_hierarchy_chart(ranking):
     """Intra-team qualifying gaps, biggest margin first. Colour = team."""
     labels = [f"{r['faster']} vs {r['slower']}" for r in ranking]
     gaps   = [r["gap_s"] for r in ranking]
-    cols   = [TEAM_COLOURS.get(r["team"], "#888") for r in ranking]
+    cols   = [TEAM_COLOURS.get(r["team"], "#59687E") for r in ranking]
 
     fig = go.Figure(go.Bar(
         y=labels, x=gaps, orientation="h", marker_color=cols,
         text=[f"{g:.3f}s" for g in gaps], textposition="outside",
-        textfont=dict(color="#E0E0E0", size=11),
+        textfont=dict(color="#1B2A41", size=11),
         customdata=[(r["team"], r["faster"], r["faster_wins"], r["rounds"],
                      f"{r['gap_pct']:.3f}%") for r in ranking],
         hovertemplate=("<b>%{customdata[0]}</b><br>"
@@ -796,7 +785,7 @@ def teammate_hierarchy_chart(ranking):
                        "H2H: %{customdata[2]}/%{customdata[3]} rounds<extra></extra>"),
     ))
     fig.update_layout(
-        **DARK,
+        **BASE,
         title=dict(text="Intra-Team Qualifying Battle — Margin of Dominance<br>"
                         "<sup style='color:#888'>Widest gap at top · faster driver named first</sup>",
                    font=dict(size=14)),

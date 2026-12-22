@@ -13,13 +13,13 @@ if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
 from app.charts import soc_flow_chart, strategy_chart
+from app.plotly_theme import chart as render_chart
 from app.ui import inject_global_css, page_header, section_header
 from config import CIRCUITS
 
 
 st.set_page_config(
     page_title="ERS Explorer — LatentLap",
-    page_icon="⚡",
     layout="wide",
 )
 inject_global_css()
@@ -239,7 +239,7 @@ with explore_tab:
                 "Where the model harvests and deploys",
                 "Harvest and deploy actions are chosen by the optimiser under the configured constraints and heuristic time-cost/time-benefit model.",
             )
-            st.plotly_chart(
+            render_chart(
                 strategy_chart(optimal),
                 use_container_width=True,
                 config={"displayModeBar": False},
@@ -250,7 +250,7 @@ with explore_tab:
                 "Model SoC through the lap",
                 "This is the optimiser's internal battery state — not measured battery telemetry from the car.",
             )
-            st.plotly_chart(
+            render_chart(
                 soc_flow_chart(optimal),
                 use_container_width=True,
                 config={"displayModeBar": False},

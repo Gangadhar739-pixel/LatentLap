@@ -28,6 +28,7 @@ from app.data_loader import (
     race_highlights,
     safe_delta,
 )
+from app.plotly_theme import chart as render_chart
 from app.ui import inject_global_css, page_header, section_header
 from config import lineup_for_round
 from data.race_knowledge import load_dossier
@@ -35,7 +36,6 @@ from data.race_knowledge import load_dossier
 
 st.set_page_config(
     page_title="Race Analysis — LatentLap",
-    page_icon="📊",
     layout="wide",
 )
 inject_global_css()
@@ -214,14 +214,14 @@ def _team_dot_plot(rows: list[dict], selected_team: str, is_race: bool):
         margin=dict(l=10, r=40, t=10, b=45),
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
-        font=dict(color="#d7dde6", size=14),
+        font=dict(color="#536277", size=14),
         xaxis=dict(
             title=(
                 "Median representative race-pace gap (%)"
                 if is_race
                 else "Median qualifying gap to session-fastest (%)"
             ),
-            gridcolor="rgba(255,255,255,0.07)",
+            gridcolor="#E8ECF3",
             zerolinecolor="rgba(225,6,0,0.55)",
             rangemode="tozero",
         ),
@@ -802,7 +802,7 @@ with team_tab:
 
     fig = _team_dot_plot(team_rows, selected_team, is_race)
     if fig is not None:
-        st.plotly_chart(
+        render_chart(
             fig,
             use_container_width=True,
             config={"displayModeBar": False},
