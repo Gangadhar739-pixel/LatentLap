@@ -1,12 +1,12 @@
 # LatentLap
 
-## VVCE mini-project · Lap efficiency
+## ML-Based Lap Energy-Efficiency Estimation from Formula 1 Telemetry
 
 Open **Lap Efficiency** in the Streamlit sidebar to compare 198 Monza laps for cars 16 and 4 across 2024 and 2025. Start with laps 49 and 50 of car 16 in 2024. The first chicane and the full lap show opposite changes in mechanical work.
 
 This page estimates positive mechanical demand using public telemetry and assumed vehicle parameters. Actual fuel and battery use are unknown. The separate Energy Estimation page studies recoverable braking energy.
 
-**[Open the live dashboard](https://latentlap-vvce.streamlit.app/)** · **[Go straight to Lap Efficiency](https://latentlap-vvce.streamlit.app/Lap_Efficiency)**
+**[Open the live dashboard](https://latentlap.streamlit.app/)** · **[Go straight to Lap Efficiency](https://latentlap.streamlit.app/Lap_Efficiency)**
 
 The live app runs in your browser without installing anything.
 
@@ -51,7 +51,7 @@ The repository includes the Monza study results. No model training or API key is
 **Formula 1 Inference & Intelligence**  
 *What the timing screen doesn’t tell you.*
 
-[![Live App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://latentlap-vvce.streamlit.app/)
+[![Live App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://latentlap.streamlit.app/)
 
 LatentLap is a Formula 1 analytics project built around a simple problem: some of the most interesting information in F1 is not public.
 

@@ -65,10 +65,38 @@
 .ll-intent-card p,.ll-team-context p,.ll-signal span,.ll-method-step span,.ll-driver-hero .story {
   margin:.25rem 0 0;line-height:1.55;color:var(--ll-muted);max-width:90ch;
 }
-.ll-hero {margin-bottom:1rem;padding:clamp(1.2rem,3.5vw,3rem);border-top:3px solid var(--ll-accent)}
-[data-testid="stMain"] .ll-hero h1 {font-size:clamp(2rem,3.5vw,3.1rem);margin:.4rem 0;text-wrap:balance}
-.ll-hero-copy {font-size:1.04rem;color:var(--ll-text);max-width:76ch}
-.ll-hero-note {font-size:.9rem;margin-top:.6rem}
+/* The overview combines the Monza comparison with its measured speed profiles. */
+.ll-hero {
+  display:grid;grid-template-columns:1.12fr 1fr;column-gap:clamp(1rem,3vw,3rem);
+  align-items:center;margin-bottom:1rem;padding:clamp(1.25rem,3vw,2.6rem);
+  background:linear-gradient(113deg,#153260 0%,#164c84 52%,#096575 100%);
+  color:white;border:0;border-radius:16px;
+}
+.ll-hero .ll-kicker {color:#abf7eb}
+.ll-hero .ll-kicker::before {color:#ff766e}
+[data-testid="stMain"] .ll-hero h1 {
+  font-size:clamp(3rem,5.4vw,4.8rem);margin:.35rem 0;line-height:1;
+  color:white;letter-spacing:-.045em;font-style:italic;
+}
+.ll-hero h1 .ll-lap {color:#76f4db}
+.ll-hero-copy {font:600 clamp(1.2rem,1.65vw,1.55rem)/1.2 var(--ll-heading);color:white}
+.ll-hero-intro p {color:#eff7ff;font-size:1rem;line-height:1.55;margin:.85rem 0}
+.ll-hero-note {color:#d1e6fa;font-size:.85rem}
+.ll-speed-plot {display:block;width:100%;max-width:510px;justify-self:center}
+.ll-hero-actions,.ll-pill-row {grid-column:1/-1}
+.ll-hero a.ll-cta-secondary {color:white;background:transparent;border-color:#a4c6e6}
+.ll-hero a.ll-cta-secondary:hover {background:#173c69}
+.ll-hero a.ll-cta-primary {background:#cb2231;border-color:#ff8389}
+.ll-hero a.ll-cta-primary:hover {background:#a21520}
+.ll-hero .ll-pill {background:#ffffff17;color:white;font-weight:500}
+.st-key-season_totals [data-testid="stColumn"] [data-testid="stMetric"] {border-top:3px solid #3266b7}
+.st-key-season_totals [data-testid="stColumn"]:nth-child(2) [data-testid="stMetric"] {border-top-color:#169287}
+.st-key-season_totals [data-testid="stColumn"]:nth-child(3) [data-testid="stMetric"] {border-top-color:#d4202a}
+.st-key-season_totals [data-testid="stColumn"]:nth-child(4) [data-testid="stMetric"] {border-top-color:#7252bb}
+@media(max-width:1050px) {
+  .ll-hero {grid-template-columns:1fr;row-gap:.5rem}
+  .ll-speed-plot {margin-top:.75rem}
+}
 .ll-pill-row,.ll-hero-actions,.ll-intent-actions,.ll-card-footer {display:flex;gap:.65rem;flex-wrap:wrap;margin-top:1.3rem}
 .ll-pill {font-size:.76rem;color:var(--ll-navy);font-weight:600;padding:.28rem .66rem;border-radius:5px;background:#ebf1f9}
 a.ll-cta {
@@ -140,4 +168,11 @@ a.ll-cta-primary:hover {background:#ad1420;color:white;border-color:#ad1420}
 }
 @media(max-width:350px) {
   :is(.st-key-lap_metrics,.st-key-lap_filters,.st-key-season_totals) [data-testid="stHorizontalBlock"] {grid-template-columns:1fr}
+}
+@media(min-width:1051px) {
+  .ll-speed-plot {grid-column:2;grid-row:1 / span 2}
+  .ll-hero .ll-pill-row {grid-column:1}
+}
+@media(max-width:480px) {
+  .ll-hero .ll-pill {font-size:.7rem;padding:.2rem .3rem}
 }

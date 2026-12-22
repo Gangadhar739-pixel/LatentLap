@@ -15,7 +15,7 @@ sections:
   Lesmos: [2300, 3000]
   Ascari: [3400, 4100]
   Parabolica: [4600, 5400]
-# ASSUMPTIONS from the VVCE pilot section 4.2, not team specifications.
+# ASSUMPTIONS from the Monza pilot section 4.2, not team specifications.
 physics:
   mass_kg: 800
   density: 1.20

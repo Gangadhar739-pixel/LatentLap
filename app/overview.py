@@ -2,7 +2,10 @@
 
 from __future__ import annotations
 
+from base64 import b64encode
 import html
+from pathlib import Path
+
 import streamlit as st
 
 from app.data_loader import (
@@ -45,13 +48,19 @@ latest_prediction = (
 
 
 # ── Hero ───────────────────────────────────────────────────────────────────
+# Embed the Monza illustration so the homepage needs no live telemetry request.
+speed_plot = b64encode(Path(__file__).with_name("monza-speed.svg").read_bytes()).decode("ascii")
 st.markdown(
-    """
+    f"""
 <div class="ll-hero">
-    <div class="ll-kicker">Formula 1  /  Telemetry &amp; analytics</div>
-    <h1>What the timing screen doesn’t tell you.</h1>
-    <div class="ll-hero-copy">Explore race pace, driver performance and energy demand. Compare two Monza laps to see how nearly identical times can hide differences in mechanical work.</div>
-    <div class="ll-hero-note">Public timing and telemetry support estimates. Actual fuel use and battery discharge remain private.</div>
+    <div class="ll-hero-intro">
+        <div class="ll-kicker">Formula 1  /  Telemetry &amp; analytics</div>
+        <h1>Latent<span class="ll-lap">Lap</span></h1>
+        <div class="ll-hero-copy">What the timing screen doesn’t tell you.</div>
+        <p>Explore race pace, driver performance and lap energy demand. At Monza, lap 50 was just <strong>0.006 s faster</strong> than lap 49 and required <strong>0.111 MJ more</strong> estimated mechanical work.</p>
+        <div class="ll-hero-note">Public telemetry supports estimates. Actual fuel use and battery discharge remain private.</div>
+    </div>
+    <img class="ll-speed-plot" src="data:image/svg+xml;base64,{speed_plot}" alt="Car 16 at Monza in 2024. Both laps slow from about 330 km/h to around 70 km/h at the first chicane before accelerating again.">
     <div class="ll-pill-row">
         <span class="ll-pill">Observed</span>
         <span class="ll-pill">Inferred</span>

@@ -46,4 +46,3 @@ selected = st.navigation(
     expanded=True,
 )
 selected.run()
-st.sidebar.caption("VVCE  ·  CSE (AI & ML)  /  Mini-project")
