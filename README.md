@@ -6,10 +6,42 @@ Open **Lap Efficiency** in the Streamlit sidebar to compare 198 Monza laps for c
 
 This page estimates positive mechanical demand using public telemetry and assumed vehicle parameters. Actual fuel and battery use are unknown. The separate Energy Estimation page studies recoverable braking energy.
 
-```bash
-python -m pip install -r requirements.txt
-python -m streamlit run Home.py
+**[Open the live dashboard](https://latentlap-vvce.streamlit.app/)** · **[Go straight to Lap Efficiency](https://latentlap-vvce.streamlit.app/Lap_Efficiency)**
+
+The live app runs in your browser without installing anything.
+
+## Run LatentLap on your computer
+
+Install [Git](https://git-scm.com/downloads) and [Python 3.12](https://www.python.org/downloads/) first. On Linux, make sure your Python installation includes `venv`. Open a terminal in the folder where you want to save the project. Run the block for your operating system, one line at a time.
+
+### Windows Command Prompt (cmd.exe)
+
+```bat
+git clone https://github.com/Gangadhar739-pixel/LatentLap.git
+cd LatentLap
+py -3.12 -m venv .venv
+.venv\Scripts\python.exe -m pip install -r requirements.txt
+.venv\Scripts\python.exe -m streamlit run Home.py
 ```
+
+### macOS or Linux Terminal
+
+```bash
+git clone https://github.com/Gangadhar739-pixel/LatentLap.git
+cd LatentLap
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m streamlit run Home.py
+```
+
+Streamlit opens your browser automatically. If it doesn't, open the **Local URL** printed in the terminal, usually [http://localhost:8501](http://localhost:8501). Keep the terminal open while using the dashboard.
+
+- **Check the setup.** Select **Lap Efficiency**, then choose 2024, car 16, reference lap 49 and comparison lap 50. You should see a time change of −0.006 s and a work change of +0.111 MJ.
+- **Stop the app** with `Ctrl+C` in the terminal.
+- **Run it again** by opening a terminal inside the downloaded `LatentLap` folder and repeating only the last line for your operating system.
+- **Already downloaded the ZIP?** Extract it, open a terminal in the folder containing `Home.py`, and start at the third line of the relevant block.
+
+The repository includes the Monza study results. No model training or API key is needed to view them. See [optional developer setup](#optional-developer-setup) for tests and AI features.
 
 [Study design, reproducible pipeline, validation and limitations](docs/LAP_EFFICIENCY.md) · [Configuration](config.yaml) · [Model results](data/lap_work/metrics.csv)
 
@@ -19,7 +51,7 @@ python -m streamlit run Home.py
 **Formula 1 Inference & Intelligence**  
 *What the timing screen doesn’t tell you.*
 
-[![Live App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://latentlap-v1.streamlit.app/)
+[![Live App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://latentlap-vvce.streamlit.app/)
 
 LatentLap is a Formula 1 analytics project built around a simple problem: some of the most interesting information in F1 is not public.
 
@@ -309,30 +341,18 @@ A few design rules are intentionally strict:
 
 ---
 
-## Local setup
+## Optional developer setup
+
+After the first run, stop Streamlit and activate the environment from the project folder. This makes the `python` commands later in this README use the project dependencies.
+
+- Windows Command Prompt uses `.venv\Scripts\activate.bat`.
+- macOS and Linux use `source .venv/bin/activate`.
+
+To run the automated tests, use these commands in the activated environment.
 
 ```bash
-git clone https://github.com/chinmay8088/LatentLap.git
-cd LatentLap
-
-python -m venv .venv
-```
-
-Activate the environment:
-
-```bash
-# Windows
-.venv\Scripts\activate
-
-# macOS / Linux
-source .venv/bin/activate
-```
-
-Install dependencies and launch the app:
-
-```bash
-pip install -r requirements.txt
-streamlit run Home.py
+python -m pip install pytest
+python -m pytest -q
 ```
 
 The committed `store/` contains the derived artifacts needed for the deployed analytical views. FastF1 is used when pulling or rebuilding session telemetry locally.
@@ -507,7 +527,7 @@ python scripts/train_energy_models.py --rebuild-features
 python scripts/evaluate_energy_models.py
 
 # Run Energy ML test suite
-pytest tests/ -v
+python -m pytest tests/ -v
 ```
 
 ### Additional documentation & known limitations
