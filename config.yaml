@@ -1,0 +1,33 @@
+# Monza pilot. Session IDs from OpenF1. Update circuit and sections together.
+circuit: Monza
+sessions: {2024: 9590, 2025: 9912}
+drivers: [16, 4]
+pilot: [2024, 16]
+length_m: 5793
+step_m: 10
+max_gap_s: 1.5
+full_throttle_pct: 98
+brake_window_m: [200, 900]
+# Approximate analysis windows, not official corner boundaries.
+sections:
+  First chicane: [200, 1200]
+  Roggia: [1750, 2300]
+  Lesmos: [2300, 3000]
+  Ascari: [3400, 4100]
+  Parabolica: [4600, 5400]
+# ASSUMPTIONS from the VVCE pilot section 4.2, not team specifications.
+physics:
+  mass_kg: 800
+  density: 1.20
+  drag_area: 1.00
+  rolling: 0.015
+  gravity: 9.81
+time_weight: 1.0
+pace_tolerance_s: 0.10
+seed: 42
+test_laps: 10
+validation_folds: 4
+fold_size: 6
+distance_tolerance: 0.05
+sector_tolerance_s: 0.01
+drag_variation: 0.10

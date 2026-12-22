@@ -386,3 +386,43 @@ def compute_lap_energy_profile(
         "segments": segments_df,
         "summary": summary,
     }
+
+
+@dataclass(frozen=True)
+class WorkAssumptions:
+    """Level-road model in SI units. Independent of electrical recovery."""
+
+    mass_kg: float
+    density: float
+    drag_area: float
+    rolling: float
+    gravity: float
+
+    def __post_init__(self) -> None:
+        values = np.array(list(asdict(self).values()))
+        if not np.isfinite(values).all() or min(values) < 0 or self.mass_kg == 0:
+            raise ValueError("Expected finite nonnegative parameters and positive mass")
+
+
+def positive_work_mj(distance_m: np.ndarray, speed_kph: np.ndarray,
+                     vehicle: WorkAssumptions) -> np.ndarray:
+    """Return one positive work contribution per interval. Sum for lap MJ."""
+    x, v = np.asarray(distance_m, float), np.asarray(speed_kph, float) * KPH_TO_MS
+    if x.ndim != 1 or x.size < 2 or x.shape != v.shape:
+        raise ValueError("Provide equally sized distance and speed vectors")
+    ds = np.diff(x)
+    if not np.isfinite([x, v]).all() or (ds <= 0).any() or (v < 0).any():
+        raise ValueError("Invalid speed or distance trace")
+    kinetic = 0.5 * vehicle.mass_kg * np.diff(v**2)
+    drag = 0.5 * vehicle.density * vehicle.drag_area * v[:-1]**2 * ds
+    rolling = vehicle.rolling * vehicle.mass_kg * vehicle.gravity * ds
+    return np.maximum(0, kinetic + drag + rolling) / 1e6
+
+
+def efficiency_score(work_mj: float, lap_s: float, best_s: float,
+                     time_weight: float = 1.0) -> float:
+    """Experimental cost, lower is better. Freeze best_s before evaluation."""
+    if (not np.isfinite([work_mj, lap_s, best_s, time_weight]).all()
+            or min(lap_s, best_s) <= 0 or min(work_mj, time_weight) < 0):
+        raise ValueError("Invalid work, time or weight")
+    return work_mj * (lap_s / best_s)**time_weight

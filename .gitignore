@@ -27,3 +27,7 @@ data/energy/logs/
 data/energy/edge_capture_profile*/
 data/energy/presentation_assets/
 .matplotlib-cache/
+
+# Locally trained pilot estimators and full telemetry
+data/lap_work/*.joblib
+data/lap_work/telemetry_clean.parquet
